@@ -4,11 +4,29 @@
 
 # 小康看懂卡
 
-**先猜一猜，再动一下。** 拨高太阳、接一句英语、拖晚一项任务。三个具体问题，三个可以亲手改变的结果。
+**三张可独立打开的立体知识卡。** 展开一张，动一下，看见背后的原因。
 
-[**在线体验**](https://xiaokangxxs.github.io/xiaokangxxs-interactive-explainers/) · [**下载离线 HTML**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/raw/refs/heads/main/index.html) · [浏览器实测](#浏览器实测) · [原理与边界](docs/NOTES.md) · [后续计划](docs/ROADMAP.md)
+[**三系列选卡入口（HTML 源文件）**](series/index.html) · [**下载仓库 ZIP**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/archive/refs/heads/main.zip)
 
-下载后用浏览器打开 `index.html`。也可以点 **Code → Download ZIP**，解压后双击；无需安装、注册或联网。
+下载解压后，双击 `series/index.html`，或单独打开任意一张卡。无需安装、账号或联网。GitHub 文件页展示源码，不是在线播放器。当前不使用 GitHub Pages。
+
+## 三系列 · 立体样卡
+
+[![教材、英语口语和滑雪三张立体样卡](series/preview.jpg)](series/)
+
+| 系列 | 样卡 | 亲手做什么 |
+| --- | --- | --- |
+| 学生教材 | [等高线：哪一面更陡？](series/contours.html) | 拉起山体，再落回同一张地图，比较两侧坡度。 |
+| 英语口语学习 | [刚才说的是 13 还是 30？](series/room-number.html) | 听前台报数字，选择确认说法，再换一个场景。 |
+| 滑雪教程 | [这里能停吗？](series/ski-stop.html) | 换到上坡来人的视角，辨认狭处和雪包后的视线盲区。 |
+
+滑雪样卡只解释雪道视线与停留原则，不替代雪场标识、巡逻员指令或在场指导。英语音频为离线合成示例，不采集录音。
+
+## 观察手记 · 保留的原版实验
+
+[下载原版单文件 HTML](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/raw/refs/heads/main/index.html) · [浏览器实测](#浏览器实测) · [原理与边界](docs/NOTES.md) · [后续计划](docs/ROADMAP.md)
+
+原版依然可以双击根目录的 `index.html` 离线体验。
 
 ## 浏览器实测
 

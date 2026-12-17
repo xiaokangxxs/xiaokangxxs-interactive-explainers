@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>靠边就能停吗？ · 小康看懂卡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Georgia,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;font-weight:700}
+
+:root{--ink:#163e5d;--soft:#bfd6e3;--tint:#e0edf5;--accent:#163e5d}
+body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:clamp(12px,2vh,36px) 12px;background:radial-gradient(ellipse at 32% 16%,#ffffffd0,transparent 74%),var(--soft)}
+main{width:min(462px,100%);min-width:0;perspective:1300px}
+article{position:relative;transform-style:preserve-3d;border-radius:30px;padding:22px 24px 16px;background:linear-gradient(165deg,#fffefa,#fcfaf4);box-shadow:inset 0 0 0 1px white,0 1px 1px #fff,0 3px 0 #e8e6da,0 5px 0 #faf8ee,0 6px 1px #142a341e,0 16px 28px -14px #31444344,0 46px 72px -34px #34454660;transform-origin:50% 50%}
+header,footer,.bar,.strip,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{font-size:12px;font-weight:650;letter-spacing:.08em}
+header i{font-style:normal;letter-spacing:.12em;font:600 12px ui-monospace,monospace;opacity:.65}
+header span{display:flex;align-items:center;gap:8px}
+h1{font-size:clamp(23px,5vw,31px);letter-spacing:-.035em;margin:16px 0 6px;line-height:1.28}
+p{font-size:14px;line-height:1.6;margin:0}
+#sub{color:#465858;min-height:1.6em}
+#view{margin:16px -9px 0;border-radius:18px;overflow:hidden;position:relative;background:var(--tint);box-shadow:0 1px 1px #fff,inset 0 2px 4px #1b242117}
+#view svg{display:block;width:100%;height:auto}
+#tools{margin:10px 0 13px}
+.btn,.strip button{font:inherit;font-weight:650;cursor:pointer;background:var(--tint);color:var(--ink);border:none;min-height:44px;border-radius:13px;padding:8px 12px;font-size:14px;line-height:1.4}
+button{touch-action:manipulation;transition:background .18s,color .18s,transform .18s}
+button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible{outline:3px solid #b56318;outline-offset:3px}
+button:disabled{cursor:default}
+.tools button{flex:1;white-space:nowrap;font-size:13px}
+.tools button[aria-pressed=true],.strip .right,.btn.primary{background:var(--ink);color:#fff}
+#tools p{font-size:13px;margin-top:6px}
+#prompt{font-weight:650;font-size:15px;line-height:1.45;margin:0 0 10px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#options button{min-height:48px;box-shadow:inset 0 0 0 1px var(--soft),0 2px 0 var(--soft);background:#fffefa;font-size:15px;padding-inline:7px}
+#options button[data-state=miss]{background:#ffecd9;color:#803811}
+#options button[data-state=ok]{background:var(--ink);color:white}
+#note:not(:empty){margin:14px 0 2px;line-height:1.6;font-size:14px}
+#follow{margin-top:10px}
+#follow:empty{display:none}
+#follow button{width:100%}
+#title:focus{outline:none}
+footer{border-top:1px solid #1c34291d;margin-top:15px;padding-top:5px;color:#516366}
+footer span{display:flex;gap:5px;align-items:center;font-size:12px;letter-spacing:.035em;font-weight:650}
+.plain{border:0;background:none;color:inherit;padding:5px 0 5px 8px;min-height:40px;cursor:pointer;font-size:13px;font-family:inherit}
+.plain:last-child{color:var(--ink);font-weight:700}
+#info{font-size:12px;border-top:1px solid #2c352626;padding:12px 0 4px;color:#3f5657;line-height:1.8}
+#info a{color:var(--ink);text-underline-offset:3px}
+@media(max-width:400px){article{padding:18px 17px 11px;border-radius:23px}#view{margin-inline:-5px}.tools button{font-size:12px;padding-inline:7px}#options button{font-size:14px}h1{font-size:clamp(22px,6.7vw,28px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(.965)}.btn:hover:not(:disabled){transform:translateY(-1px)}}
+
+</style>
+<main>
+<article id="card" aria-label="滑雪教程示例">
+<header><span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2V22M3.3 7L20.7 17M20.7 7L3.3 17 M8 4L12 7L16 4M8 20L12 17L16 20M3 11L7 9L6 5M18 19L17 15L21 13M3 13L7 15L6 19M18 5L17 9L21 11" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg> 滑雪教程</span><i id="serial">SKI 01 / A</i></header>
+<h1 id="title" tabindex="-1">靠边就能停吗？</h1>
+<p id="sub"></p>
+<div id="view"></div>
+<div id="tools"></div>
+<p id="prompt"></p>
+<div id="options"></div>
+<p id="note" role="status" aria-live="polite"></p>
+<div id="follow"></div>
+<footer><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 6L12 1L22 6L12 11ZM2 11L12 16L22 11M2 16L12 21L22 16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg> 小康看懂卡</span><div><button class="plain" id="infoButton" aria-controls="info" aria-expanded="false">说明</button><button class="plain" id="reset">重来</button><button class="plain" id="flip">翻到背面 ↗</button></div></footer>
+<div id="info" hidden>仅用于辨认视线盲区，并非真实雪道或滑行教学。除非确有必要，不在狭窄或视线受限处停留。遵守当地雪场标识、教练和巡逻人员指引。<br>依据：<a href="https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf" target="_blank" rel="noopener noreferrer">FIS 行为准则第 6、8 条</a> · <a href="https://www.nsaa.org/nsaa/safety/" target="_blank" rel="noopener noreferrer">NSAA 安全守则</a></div>
+</article>
+<noscript>请用启用 JavaScript 的浏览器打开这张卡片。</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const reduced=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+let back=false,solved=false,frame=0,turning=false;
+const draw=content=>$('view').innerHTML=content;
+function question(title,sub,prompt,choices,correct,answers){
+  $('serial').textContent='SKI 01 / '+(back?'B':'A');
+  $('title').textContent=title;
+  $('sub').textContent=sub;
+  $('prompt').textContent=prompt;
+  $('note').textContent=$('follow').textContent='';
+  $('flip').textContent=back?'回到正面 ↙':'翻到背面 ↗';
+  $('options').innerHTML=choices.map((s,i)=>'<button class="btn" type="button" id="answer'+i+'">'+s+'</button>').join('');
+  choices.forEach((s,i)=>{
+    $('answer'+i).onclick=()=>{
+      if(solved)return;
+      solved=i===correct;
+      $('answer'+i).dataset.state=solved?'ok':'miss';
+      $('note').textContent=answers[i];
+      onAnswer(i);
+      if(solved){
+        choices.forEach((s,j)=>$('answer'+j).disabled=true);
+        $('follow').innerHTML='<button class="btn primary" id="proceed">'+(back?'再练一次 ↻':'翻过来，换个情境试试 →')+'</button>';
+        $('proceed').onclick=() =>turn(!back);
+      }
+    };
+  });
+}
+function run(ms,update){
+  cancelAnimationFrame(frame);
+  if(reduced())return update(1);
+  const start=performance.now();
+  function tick(now){const t=Math.min(1,Math.max(0,(now-start)/ms));update(t*t*(3-2*t));if(t<1)frame=requestAnimationFrame(tick)}
+  frame=requestAnimationFrame(tick);
+}
+function turn(side){
+  if(turning)return;
+  turning=true;
+  cancelAnimationFrame(frame);
+  if(typeof stopVoice==='function')stopVoice();
+  const change=()=>{
+    back=side;solved=false;$('info').hidden=true;$('infoButton').setAttribute('aria-expanded','false');
+    init();
+    $('title').focus({preventScroll:true});
+    if($('card').getBoundingClientRect().top<0)window.scrollTo(0,0);
+  };
+  if(reduced()||!$('card').animate||side===back){change();turning=false;return}
+  const dir=side?1:-1;
+  $('card').animate([{transform:'rotateY(0)'},{transform:'rotateY('+(dir*90)+'deg)'}],{duration:160,easing:'ease-in'}).onfinish=()=>{
+    change();
+    $('card').animate([{transform:'rotateY('+(-dir*90)+'deg)'},{transform:'rotateY(0)'}],{duration:180,easing:'ease-out'}).onfinish=()=>turning=false;
+  };
+}
+$('flip').onclick=()=>turn(!back);
+$('reset').onclick=()=>turn(false);
+$('infoButton').onclick=()=>{
+  $('info').hidden=!$('info').hidden;$('infoButton').setAttribute('aria-expanded',String(!$('info').hidden))
+};
+const n=x=>Math.round(x*100)/100;
+const g=(x,y,s,c)=>'<g transform="translate('+n(x)+' '+n(y)+') scale('+n(s)+')">'+c+'</g>';
+const path=(d,fill,stroke='none',sw=1,attr='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round" stroke-linecap="round" '+attr+'/>';
+const rect=(x,y,w,h,fill,r=0,attr='')=>'<rect x="'+n(x)+'" y="'+n(y)+'" width="'+n(w)+'" height="'+n(h)+'" rx="'+n(r)+'" fill="'+fill+'" '+attr+'/>';
+const ell=(x,y,w,h,fill,attr='')=>'<ellipse cx="'+n(x)+'" cy="'+n(y)+'" rx="'+n(w)+'" ry="'+n(h)+'" fill="'+fill+'" '+attr+'/>';
+const text=(x,y,label,size,c='#fff',weight=700,attr='')=>'<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+size+'" fill="'+c+'" font-weight="'+weight+'" text-anchor="middle" '+attr+'>'+label+'</text>';
+const line=(x1,y1,x2,y2,c,w=2,attr='')=>path('M'+n(x1)+' '+n(y1)+'L'+n(x2)+' '+n(y2),'none',c,w,attr);
+const grad=(id,colors,dir='x2="0" y2="1"')=>'<linearGradient id="'+id+'" '+dir+'>'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+const scene=(desc,defs,body)=>'<svg role="img" aria-label="'+desc+'" viewBox="0 0 600 398" xmlns="http://www.w3.org/2000/svg" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><defs>'+defs+'<filter id="shadow" x="-40%" y="-50%" width="190%" height="210%"><feGaussianBlur stdDeviation="9"/></filter></defs>'+body+'</svg>';
+const badge=(x,y,letter,c)=>g(x,y,1,ell(0,1,19,19,c,'stroke="#fffbec" stroke-width="3"')+text(0,8,letter,21));
+const fir=(x,y,s,snow=false)=>g(x,y,s,ell(5,0,13,3,'#102e44','opacity=".16"')+rect(-2,-16,4,16,'#7c5444')+[-9,-19,-28].map((a,j)=>{let w=14-j*2;return path('M'+(-w)+' '+a+'L0 '+(a-26)+'L'+w+' '+a+'L0 '+(a+4)+'Z',snow?'#245b71':'#1b6555')+path('M'+(-w)+' '+a+'L0 '+(a-26)+'L0 '+(a+4)+'Z',snow?'#6097a9':'#54966e')+(snow?path('M'+(-w*.84)+' '+(a-4)+'L0 '+(a-26)+'L'+(w*.84)+' '+(a-4)+'L0 '+(a-9)+'Z','#f6fcfa'):'')}).join(''));
+
+let eye;
+function person(x,y,c,id,s){
+  const figure=ell(3,0,29,5,'#6d9bb4','opacity=".29"')+line(-23,-1,13,-1,'#213750',3)+line(-13,2,23,2,'#213750',3)+path('M-5 -22L-8 -3M6 -22L9 -2','none','#213A53',7)+rect(-12,-42,24,26,c,7)+path('M-10 -35L-17 -22 M10 -35L18 -25','none',c,6)+line(-17,-27,-22,-1,'#38556b',2)+line(18,-29,22,-2,'#38556b',2)+rect(-10,-55,20,16,'#f8c6a0',6)+path('M-12 -49Q-12 -66 1 -65Q14 -64 12 -49Z',c)+rect(-12,-54,24,9,'#16384b',4)+line(-7,-52,3,-52,'#90deed',2)+line(-10,-32,10,-32,'#fff0c4',3);
+  return g(x,y,s,figure+(id?badge(0,-90,id,c):''));
+}
+function hut(x,y,s){
+  return g(x,y,s,ell(0,0,60,9,'#83a6bd','opacity=".6"')+path('M-44 -7V-53L-10 -82L39 -52V-9L-6 1Z','#a85331')+path('M-6 1V-43L39 -52V-9Z','#793622')+path('M-58 -45L-21 -89L28 -93L61 -53L-3 -35L-21 -66L-47 -39Z','#774432')+path('M-58 -48L-21 -94L28 -98L61 -58L-3 -41L-21 -76L-47 -44Z','#fffefa')+rect(-34,-32,19,28,'#432f2d',2)+rect(4,-31,22,15,'#ffce65')+line(15,-31,15,-16,'#6c342e')+rect(12,-104,10,21,'#94392a'));
+}
+function snow(t){
+  eye=t;
+  let out=rect(0,0,600,398,'url(#sky)')+ell(115,69,38,38,'#ffdf9f');
+  out+=path('M0 110L71 58L131 113L204 56L238 83L288 42L340 101L390 61L442 113L539 34L600 90V245H0Z','#719fbe');
+  out+=path('M0 110L71 58L52 104L74 95L68 118L131 113L204 56L195 98L218 87L238 83L288 42L289 75L305 68L340 101L390 61L397 90L414 84L442 113L539 34L515 89L546 70L545 101L600 90V251H0Z','#e1eff4');
+  out+=path('M0 108L47 138L79 92L138 137L208 106L243 137L282 101L353 144L397 107L437 121L488 102L534 124L600 96V320H0Z','#94bace');
+  for(let i=0;i<24;i++)out+=fir(i*29-12,156+Math.sin(i)*13,.54+(i*17%10)/37,true);
+  out+=rect(0,152,600,250,'url(#valley)');
+  const angle=.54-.96*t;
+  const pos=(x,d,h)=>[n(300+x*(1+.27*t)+(d-150)*.48*(1-t)),n(222+h*(.84+.16*t)+(d-142)*angle)];
+  const poly=(v,c)=>path('M'+v.map(p=>pos(...p)).join('L')+'Z',c);
+  function hill(a,b,c,d,color){
+    out+=poly([[-201,a,b],[-201,c,d],[-201,c,d+36],[-201,a,b+36]],'#618db0');
+    out+=poly([[-201,a,b],[201,a,b],[201,c,d],[-201,c,d]],color);
+    for(let x=-181;x<=181;x+=36)out+=path('M'+pos(x,a,b)+'L'+pos(x,c,d),'none','#81b4cd',1,'opacity=".23"');
+    for(const x of [-166,166])out+=path('M'+pos(x,a,b)+'L'+pos(x,c,d),'none','#326297',2,'stroke-dasharray="7 8" opacity=".5"');
+  }
+  function marker(x,d,h){
+    const [a,b]=pos(x,d,h);
+    out+=line(a,b,a,b-28,'#b94e34',3)+line(a,b-17,a,b-23,'#fff7e9',3)
+  }
+  function tree(x,d,h,s){out+=fir(...pos(x,d,h),s,true)}
+  const danger=()=>{
+    out+=person(...pos(-139,220,69),'#bb3a24',t>.56?'':'A',.91)
+  };
+  const rest=()=>{
+    out+=poly([[81,4,-56],[199,4,-56],[199,98,-40],[81,98,-40]],'#a4d7db');
+    out+=hut(...pos(156,35,-51),.66);
+    out+=person(...pos(99,77,-43),'#155184','B',.85);
+    const [x,y]=pos(154,92,-40);
+    out+=rect(x-33,y-10,68,25,'#115263',6)+text(x+1,y+8,'休息区',16,'#fff');
+  };
+  out+=poly([[-201,300,81],[201,300,81],[201,300,117],[-201,300,117]],'url(#ice)');
+  hill(220,69,300,81,'#c0e0ef');hill(130,-35,220,69,'url(#blue)');
+  if(t<.55){
+    hill(0,-57,130,-35,'url(#white)');
+    rest();
+  }
+  for(let i=0;i<3;i++){marker(-166,220+i*35,69+i*5);marker(166,220+i*35,69+i*5)}
+  tree(-184,249,74,1.22);tree(187,252,74,1.15);tree(174,285,79,.88);
+  if(!back)danger();
+  if(t>=.55){
+    out+='<g opacity="'+n(Math.min(1,(t-.55)/.19))+'">'+path('M0 399V288L'+pos(-201,130,-35)+'L'+pos(201,130,-35)+'L600 288V399Z','url(#near)');
+    for(let i=-4;i<=4;i++)out+=path('M'+pos(i*39,130,-35)+'L'+(300+i*115)+' 399','none','#76a9c9',1.4,'opacity=".4"');
+    for(const i of [-1,1])out+=line(300+i*225,291,300+i*225,233,'#b94e34',5)+line(300+i*225,257,300+i*225,246,'#fff7e9',5)+ell(300+i*225,292,15,3,'#507b93','opacity=".28"');
+    out+='</g>';
+    hill(0,-57,130,-35,'url(#white)');
+    rest();
+  }
+  for(let i=0;i<3;i++)marker(-166,i*60,-57+i*10);
+  tree(-183,33,-52,1.02);tree(-183,78,-44,.73);
+  if(t<.55)out+=path('M'+pos(-201,130,-35)+'L'+pos(201,130,-35),'none','#689eba',2.3);
+  if(back)out+=person(...pos(-22,95,-41),'#bb3a24','A',.9);
+  if(!back&&t<.8){
+    const edge=pos(-95,130,-35);
+    out+=line(edge[0],edge[1]-24,edge[0],edge[1]-2,'#214962',1.6)+text(edge[0],edge[1]-30,'凸坡',17,'#214962');
+  }
+  out+=rect(19,16,144,34,'#174968',12)+text(91,39,t>.54?'从上坡望下去':'高处斜看',18);
+  if(t>.87)out+=path('M281 332L300 307L319 332M300 307V347','none','#366b8e',4)+text(300,377,'上方来人',18,'#224965');
+  if(t<.3)out+=rect(175,41,136,32,'#fffeef',12)+text(243,63,'上方来人 ↘',18,'#224965');
+  const defs=grad('sky',['#6bb3dd','#d9eced'])+grad('valley',['#bee0ed','#e4f2f5'])+grad('white',['#fffdf8','#e6f6fc'])+grad('ice',['#94bad2','#6497ba'])+grad('near',['#fcfdfb','#bbdced'])+grad('blue',['#86b6d7','#c5e0f0']);
+  draw(scene(back?'红衣 A 停在通行线上，蓝衣 B 在指定休息区。':t>.88?'从上坡望下，凸坡挡住了红衣 A；仍能看到休息区的蓝衣 B。':'A 在凸坡下沿的雪道边，B 在坡顶旁指定休息区。',defs,out));
+}
+function angleView(top){
+  const start=eye;run(560,u=>snow(start+((top?1:0)-start)*u));
+  $('side').setAttribute('aria-pressed',String(!top));$('above').setAttribute('aria-pressed',String(top));
+  $('sight').textContent=back?'两个人都能看见。再看谁挡住了通行。':top?'数一数，从上面还能看见几个人？':'两人都没站在雪道中间。换到上坡看一眼。';
+}
+function onAnswer(){angleView(true)}
+function init(){
+  question(back?'能被看见就够了吗？':'靠边就能停吗？',back?'红衣移到坡顶，蓝衣还在指定休息区。':'你想停下来等朋友。上面滑来的人看得见你吗？',back?'这次两人都能被看见，哪里更适合等人？':'谁会被凸坡挡住？',['A · 红衣','B · 蓝衣'],back?1:0,back?['红衣虽然显眼，却占着通行路线。还要考虑别人有没有空间通过。','选 B。需要休息时，优先去开放的指定休息区。避开狭窄处和盲区，不妨碍通行，遵守现场标识。']:['红衣 A 就在坡边，却被凸坡挡住了。需要停留时，选上方能看见、又不挡路的位置，优先用指定休息区。','蓝衣 B 在房子旁，站在上坡仍能看见。再看看红衣 A。']);
+  $('tools').innerHTML='<div class="tools"><button class="btn" id="side" aria-pressed="true">高处斜看</button><button class="btn" id="above" aria-pressed="false">从上坡看 ↓</button></div><p id="sight"></p>';
+  $('side').onclick=()=>angleView(false);$('above').onclick=()=>angleView(true);snow(0);$('sight').textContent=back?'两个人都能看见。再看谁挡住了通行。':'两人都没站在雪道中间。换到上坡看一眼。'
+}
+init();
+</script>
+</html>

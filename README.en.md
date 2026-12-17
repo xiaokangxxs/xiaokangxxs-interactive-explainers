@@ -4,11 +4,29 @@
 
 # Interactive Explainers · 小康看懂卡
 
-**Make a guess. Then change one thing.** Raise the Sun, take your turn in a phone call, or move a task on the timeline. Three questions you can work through for yourself.
+**Three standalone pop-up explainers.** Open a card, try one action, and see why the result changes.
 
-[**Try online**](https://xiaokangxxs.github.io/xiaokangxxs-interactive-explainers/) · [**Download offline HTML**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/raw/refs/heads/main/index.html) · [Browser previews](#browser-previews) · [Assumptions and limits](docs/NOTES.md) · [Roadmap](docs/ROADMAP.md)
+[**Three-series collection (HTML source)**](series/index.html) · [**Download repository ZIP**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/archive/refs/heads/main.zip)
 
-Open `index.html` in any recent browser, or choose **Code → Download ZIP** and open it after extracting. No setup, account, or connection is needed. The interface is in Simplified Chinese.
+Extract the ZIP and open `series/index.html`, or open any card on its own. No setup, account, or connection is needed. GitHub displays HTML source; GitHub Pages is currently off. The cards are in Simplified Chinese, with English phrases in the speaking card.
+
+## The three cards
+
+[![Three pop-up explainers for textbooks, spoken English, and skiing](series/preview.jpg)](series/)
+
+| Series | Card | What to try |
+| --- | --- | --- |
+| School subjects | [Which slope is steeper?](series/contours.html) | Lift the landform, then return to the same map. |
+| Spoken English | [Did you say thirteen or thirty?](series/room-number.html) | Hear a number, choose how to confirm it, and try a second setting. |
+| Skiing lessons | [Can I stop here?](series/ski-stop.html) | View the slope from uphill to spot a blind area. |
+
+The ski card covers visibility and stopping etiquette, not skiing technique, and does not replace resort signs or instructions. The speech examples are generated offline; the card does not record you.
+
+## Preserved Field Notes prototypes
+
+[Download original offline HTML](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/raw/refs/heads/main/index.html) · [Browser previews](#browser-previews) · [Assumptions and limits](docs/NOTES.md) · [Roadmap](docs/ROADMAP.md)
+
+Open the original root `index.html` to revisit the original three experiments.
 
 ## Browser previews
 

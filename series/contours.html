@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>哪一坡更陡？ · 小康看懂卡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Georgia,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;font-weight:700}
+
+:root{--ink:#124e42;--soft:#cddfce;--tint:#e7eee0;--accent:#124e42}
+body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:clamp(12px,2vh,36px) 12px;background:radial-gradient(ellipse at 32% 16%,#ffffffd0,transparent 74%),var(--soft)}
+main{width:min(462px,100%);min-width:0;perspective:1300px}
+article{position:relative;transform-style:preserve-3d;border-radius:30px;padding:22px 24px 16px;background:linear-gradient(165deg,#fffefa,#fcfaf4);box-shadow:inset 0 0 0 1px white,0 1px 1px #fff,0 3px 0 #e8e6da,0 5px 0 #faf8ee,0 6px 1px #142a341e,0 16px 28px -14px #31444344,0 46px 72px -34px #34454660;transform-origin:50% 50%}
+header,footer,.bar,.strip,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{font-size:12px;font-weight:650;letter-spacing:.08em}
+header i{font-style:normal;letter-spacing:.12em;font:600 12px ui-monospace,monospace;opacity:.65}
+header span{display:flex;align-items:center;gap:8px}
+h1{font-size:clamp(23px,5vw,31px);letter-spacing:-.035em;margin:16px 0 6px;line-height:1.28}
+p{font-size:14px;line-height:1.6;margin:0}
+#sub{color:#465858;min-height:1.6em}
+#view{margin:16px -9px 0;border-radius:18px;overflow:hidden;position:relative;background:var(--tint);box-shadow:0 1px 1px #fff,inset 0 2px 4px #1b242117}
+#view svg{display:block;width:100%;height:auto}
+#tools{margin:10px 0 13px}
+.btn,.strip button{font:inherit;font-weight:650;cursor:pointer;background:var(--tint);color:var(--ink);border:none;min-height:44px;border-radius:13px;padding:8px 12px;font-size:14px;line-height:1.4}
+button{touch-action:manipulation;transition:background .18s,color .18s,transform .18s}
+button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible{outline:3px solid #b56318;outline-offset:3px}
+button:disabled{cursor:default}
+.tools button{flex:1;white-space:nowrap;font-size:13px}
+.tools button[aria-pressed=true],.strip .right,.btn.primary{background:var(--ink);color:#fff}
+#tools p{font-size:13px;margin-top:6px}
+#prompt{font-weight:650;font-size:15px;line-height:1.45;margin:0 0 10px}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#options button{min-height:48px;box-shadow:inset 0 0 0 1px var(--soft),0 2px 0 var(--soft);background:#fffefa;font-size:15px;padding-inline:7px}
+#options button[data-state=miss]{background:#ffecd9;color:#803811}
+#options button[data-state=ok]{background:var(--ink);color:white}
+#note:not(:empty){margin:14px 0 2px;line-height:1.6;font-size:14px}
+#follow{margin-top:10px}
+#follow:empty{display:none}
+#follow button{width:100%}
+#title:focus{outline:none}
+footer{border-top:1px solid #1c34291d;margin-top:15px;padding-top:5px;color:#516366}
+footer span{display:flex;gap:5px;align-items:center;font-size:12px;letter-spacing:.035em;font-weight:650}
+.plain{border:0;background:none;color:inherit;padding:5px 0 5px 8px;min-height:40px;cursor:pointer;font-size:13px;font-family:inherit}
+.plain:last-child{color:var(--ink);font-weight:700}
+#info{font-size:12px;border-top:1px solid #2c352626;padding:12px 0 4px;color:#3f5657;line-height:1.8}
+#info a{color:var(--ink);text-underline-offset:3px}
+@media(max-width:400px){article{padding:18px 17px 11px;border-radius:23px}#view{margin-inline:-5px}.tools button{font-size:12px;padding-inline:7px}#options button{font-size:14px}h1{font-size:clamp(22px,6.7vw,28px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(.965)}.btn:hover:not(:disabled){transform:translateY(-1px)}}
+input{accent-color:var(--ink);flex:2.6;width:43%;height:42px;cursor:pointer}
+</style>
+<main>
+<article id="card" aria-label="学生教材示例">
+<header><span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M1 17L9 4L13 10L16 7L23 17Z M6 10L10 11L11 8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg> 学生教材</span><i id="serial">GEO 01 / A</i></header>
+<h1 id="title" tabindex="-1">哪一坡更陡？</h1>
+<p id="sub"></p>
+<div id="view"></div>
+<div id="tools"></div>
+<p id="prompt"></p>
+<div id="options"></div>
+<p id="note" role="status" aria-live="polite"></p>
+<div id="follow"></div>
+<footer><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 6L12 1L22 6L12 11ZM2 11L12 16L22 11M2 16L12 21L22 16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg> 小康看懂卡</span><div><button class="plain" id="infoButton" aria-controls="info" aria-expanded="false">说明</button><button class="plain" id="reset">重来</button><button class="plain" id="flip">翻到背面 ↗</button></div></footer>
+<div id="info" hidden>原创地形模型。等高距 50 米，山顶为海拔 300 米的平顶。两侧白线表示沿同一剖面比较的方向。平均坡度＝高差 ÷ 水平距离 × 100%。山体三轴使用相同比例；立体视角有投影缩短，测距请用俯视图。树木、旗帜及标注不按比例。<br>资料：<a href="https://www.usgs.gov/ngp-standards-and-specifications/us-topo-map-symbol-guide" target="_blank" rel="noopener noreferrer">美国地质调查局 · 等高线</a></div>
+</article>
+<noscript>请用启用 JavaScript 的浏览器打开这张卡片。</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const reduced=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+let back=false,solved=false,frame=0,turning=false;
+const draw=content=>$('view').innerHTML=content;
+function question(title,sub,prompt,choices,correct,answers){
+  $('serial').textContent='GEO 01 / '+(back?'B':'A');
+  $('title').textContent=title;
+  $('sub').textContent=sub;
+  $('prompt').textContent=prompt;
+  $('note').textContent=$('follow').textContent='';
+  $('flip').textContent=back?'回到正面 ↙':'翻到背面 ↗';
+  $('options').innerHTML=choices.map((s,i)=>'<button class="btn" type="button" id="answer'+i+'">'+s+'</button>').join('');
+  choices.forEach((s,i)=>{
+    $('answer'+i).onclick=()=>{
+      if(solved)return;
+      solved=i===correct;
+      $('answer'+i).dataset.state=solved?'ok':'miss';
+      $('note').textContent=answers[i];
+      onAnswer(i);
+      if(solved){
+        choices.forEach((s,j)=>$('answer'+j).disabled=true);
+        $('follow').innerHTML='<button class="btn primary" id="proceed">'+(back?'再练一次 ↻':'翻过来，换个情境试试 →')+'</button>';
+        $('proceed').onclick=() =>turn(!back);
+      }
+    };
+  });
+}
+function run(ms,update){
+  cancelAnimationFrame(frame);
+  if(reduced())return update(1);
+  const start=performance.now();
+  function tick(now){const t=Math.min(1,Math.max(0,(now-start)/ms));update(t*t*(3-2*t));if(t<1)frame=requestAnimationFrame(tick)}
+  frame=requestAnimationFrame(tick);
+}
+function turn(side){
+  if(turning)return;
+  turning=true;
+  cancelAnimationFrame(frame);
+  if(typeof stopVoice==='function')stopVoice();
+  const change=()=>{
+    back=side;solved=false;$('info').hidden=true;$('infoButton').setAttribute('aria-expanded','false');
+    init();
+    $('title').focus({preventScroll:true});
+    if($('card').getBoundingClientRect().top<0)window.scrollTo(0,0);
+  };
+  if(reduced()||!$('card').animate||side===back){change();turning=false;return}
+  const dir=side?1:-1;
+  $('card').animate([{transform:'rotateY(0)'},{transform:'rotateY('+(dir*90)+'deg)'}],{duration:160,easing:'ease-in'}).onfinish=()=>{
+    change();
+    $('card').animate([{transform:'rotateY('+(-dir*90)+'deg)'},{transform:'rotateY(0)'}],{duration:180,easing:'ease-out'}).onfinish=()=>turning=false;
+  };
+}
+$('flip').onclick=()=>turn(!back);
+$('reset').onclick=()=>turn(false);
+$('infoButton').onclick=()=>{
+  $('info').hidden=!$('info').hidden;$('infoButton').setAttribute('aria-expanded',String(!$('info').hidden))
+};
+const n=x=>Math.round(x*100)/100;
+const g=(x,y,s,c)=>'<g transform="translate('+n(x)+' '+n(y)+') scale('+n(s)+')">'+c+'</g>';
+const path=(d,fill,stroke='none',sw=1,attr='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round" stroke-linecap="round" '+attr+'/>';
+const rect=(x,y,w,h,fill,r=0,attr='')=>'<rect x="'+n(x)+'" y="'+n(y)+'" width="'+n(w)+'" height="'+n(h)+'" rx="'+n(r)+'" fill="'+fill+'" '+attr+'/>';
+const ell=(x,y,w,h,fill,attr='')=>'<ellipse cx="'+n(x)+'" cy="'+n(y)+'" rx="'+n(w)+'" ry="'+n(h)+'" fill="'+fill+'" '+attr+'/>';
+const text=(x,y,label,size,c='#fff',weight=700,attr='')=>'<text x="'+n(x)+'" y="'+n(y)+'" font-size="'+size+'" fill="'+c+'" font-weight="'+weight+'" text-anchor="middle" '+attr+'>'+label+'</text>';
+const line=(x1,y1,x2,y2,c,w=2,attr='')=>path('M'+n(x1)+' '+n(y1)+'L'+n(x2)+' '+n(y2),'none',c,w,attr);
+const grad=(id,colors,dir='x2="0" y2="1"')=>'<linearGradient id="'+id+'" '+dir+'>'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+const scene=(desc,defs,body)=>'<svg role="img" aria-label="'+desc+'" viewBox="0 0 600 398" xmlns="http://www.w3.org/2000/svg" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><defs>'+defs+'<filter id="shadow" x="-40%" y="-50%" width="190%" height="210%"><feGaussianBlur stdDeviation="9"/></filter></defs>'+body+'</svg>';
+const badge=(x,y,letter,c)=>g(x,y,1,ell(0,1,19,19,c,'stroke="#fffbec" stroke-width="3"')+text(0,8,letter,21));
+const fir=(x,y,s,snow=false)=>g(x,y,s,ell(5,0,13,3,'#102e44','opacity=".16"')+rect(-2,-16,4,16,'#7c5444')+[-9,-19,-28].map((a,j)=>{let w=14-j*2;return path('M'+(-w)+' '+a+'L0 '+(a-26)+'L'+w+' '+a+'L0 '+(a+4)+'Z',snow?'#245b71':'#1b6555')+path('M'+(-w)+' '+a+'L0 '+(a-26)+'L0 '+(a+4)+'Z',snow?'#6097a9':'#54966e')+(snow?path('M'+(-w*.84)+' '+(a-4)+'L0 '+(a-26)+'L'+(w*.84)+' '+(a-4)+'L0 '+(a-9)+'Z','#f6fcfa'):'')}).join(''));
+
+let lift;
+function terrain(t){
+  lift=t;
+  const a=1.23*t,co=Math.cos(a),si=Math.sin(a),s=.32,baseY=193+t*23;
+  const point=(i,theta)=>{
+    const f=i/4,c=Math.cos(theta),b=Math.sin(theta),d=1+.08*Math.sin(3*theta+.4)*b+.045*Math.sin(7*theta)*b;
+    return [300+(back?48:-64)*f+(230-192*f)*c*d,baseY+(130-96*f)*b*d*co-50*i*s*si].map(n)
+  };
+  const ring=i=>Array.from({length:73},(_,j)=>point(i,j*Math.PI/36));
+  const start=(back?348:236),left=(start-38)-70,right=530-(start+38);
+  let out=rect(0,0,600,398,'url(#paper)');
+  for(let i=-320;i<640;i+=32){
+    out+=line(i,0,i+112,398,'#598b6d',.7,'opacity=".13"');
+    if(i>=0)out+=line(0,i,600,i-168,'#598b6d',.7,'opacity=".13"')
+  }
+  out+=path('M-10 354Q86 315 150 341T263 365T406 336T621 348','none','#93cfc8',5,'opacity=".72"');
+  out+=path('M37 64L37 26M28 44L37 26L46 44','none','#32664f',2)+text(37,84,'N',16,'#32664f');
+  out+=text(523,38,'等高距 50 m',18,'#315c4d');
+  out+=ell(305,baseY+17,229,127*co+5,'#173929','opacity=".21" filter="url(#shadow)"');
+  if(si>0){
+    const r=ring(0).slice(0,37);
+    out+=path('M'+r.join('L')+'L'+r.reverse().map(([x,y])=>[x,y+si*19]).join('L')+'Z','url(#base)')
+  }
+  const colors=['#355e49','#40795c','#6e9f63','#a0ba67','#d5d691','#f8e3a3'];
+  for(let i=0;i<5;i++){
+    const upper=ring(i);
+    out+=path('M'+upper.join('L')+'Z','url(#g'+i+')','none');
+    if(i<4){
+      const r=ring(i+1);
+      for(let j=0;j<72;j++){
+        const f=(Math.cos((j+.5)*Math.PI/36-.41)+1)/2;
+        out+=path('M'+[upper[j],upper[j+1],r[j+1],r[j]].join('L')+'Z','#123925','none',1,'opacity="'+n(si*(.04+.27*f))+'"');
+      }
+    }
+    out+=path('M'+upper.join('L')+'Z','none','#164d3f',2.1);
+    if(i<4)out+=path('M'+upper.slice(0,37).join('L'),'none','#ffffdc',1.5,'opacity=".55" transform="translate(0,-2)"');
+  }
+  if(t>.08)out+='<g opacity="'+n(t)+'">'+[[126,265,.6],[145,261,.8],[160,272,.56],[438,255,.74],[454,260,.56],[473,249,.81],[499,262,.54],[87,267,.55]].map(v=>fir(...v)).join('')+'</g>';
+  for(let side=0;side<2;side++){
+    const route=Array.from({length:5},(_,i)=>point(i,side?0:Math.PI));
+    out+=path('M'+route.join('L'),'none','#0b423c',6)+path('M'+route.join('L'),'none','#fffbe5',3.2);
+    for(const [x,y] of route)out+=ell(x,y,4.9,4.9,'#fffdf0','stroke="#17463b" stroke-width="2"');
+  }
+  out+=badge(42,baseY-1,'A','#124e42')+badge(558,baseY-1,'B','#124e42');
+  const topY=baseY-200*s*si;
+  out+=line(start,topY,start,topY-50,'#453825',3)+path('M'+start+' '+(topY-51)+'l38 9 -38 11Z','#cb4b30');
+  out+=rect(start-37,topY-83,74,30,'#153f34',9)+text(start,topY-62,'300 m',18);
+  out+=rect(257,baseY+130*co-15,86,30,'#fffcec',9)+text(300,baseY+130*co+6,'100 m',18,'#154538');
+  out+=line(28,368,92,368,'#1c5041',3)+line(28,363,28,372,'#1c5041')+line(92,363,92,372,'#1c5041')+text(131,375,'200 m',17,'#1c5041');
+  out+=text(458,375,solved?'A '+Math.round(left/s)+' m   /   B '+Math.round(right/s)+' m':t===0?'正上方 · 平面图':'同一山体 · 立体图',18,'#214e40');
+  const defs=grad('paper',['#edf1dd','#e3eee5'])+grad('base',['#c3bb92','#e8e2c2','#b6ac88'],'x2="1" y2="0"')+colors.slice(0,5).map((c,i)=>grad('g'+i,[colors[i+1],c],'x2=".8" y2=".4"')).join('');
+  draw(scene('从海拔100米到300米的五条等高线，沿白线看：'+(back?'右侧 B 坡':'左侧 A 坡')+'的线间距更小。',defs,out));
+  $('lift').value=Math.round(t*100);
+  $('lift').setAttribute('aria-valuetext',t===0?'平面地图':'从正上方倾转 '+Math.round(a*180/Math.PI)+' 度');
+}
+function move(t){const t0=lift;run(500,f=>terrain(t0+(t-t0)*f))}
+function onAnswer(){move(solved?1:0)}
+function init(){
+  question(back?'换座山，再看一次':'哪一坡更陡？',back?'这次的山顶位置变了，等高距还是 50 米。':'沿两条白线，从海拔 100 米爬到 300 米。','比较两侧的平均坡度，哪一侧更陡？',['A · 左坡','B · 右坡'],back?1:0,back?['看看靠右的那几道线。每跨过一个间隔，仍要升高 50 米。','B 坡。都上升 200 米，A 水平走 750 米，B 只走 450 米。相同比例尺和等高距下，线越密，坡越陡。']:['A 坡。都上升 200 米，A 的水平距离只有 400 米，B 有 800 米。平均坡度分别是 50% 和 25%。','B 要走得更远，但两边都只升高了 200 米。切到俯视，哪边的白线更短？']);
+  $('tools').innerHTML='<div class="tools"><button id="flat" class="btn">俯看</button><input type="range" id="lift" aria-label="改变观察角度" min="0" max="100" value="0"><button id="ridge" class="btn">立起</button></div><p>拖动滑块，看看地图上的线怎样变成山坡。</p>';
+  $('lift').oninput=e=>{cancelAnimationFrame(frame);terrain(+e.target.value/100)};
+  $('ridge').onclick=()=>move(1);$('flat').onclick=()=>move(0);terrain(back?0:.94);
+}
+
+init();
+</script>
+</html>
