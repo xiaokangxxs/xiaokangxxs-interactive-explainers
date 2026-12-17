@@ -37,3 +37,32 @@ const icons = {
   'repeat':'<rect x="4" y="10" width="38" height="26" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m13 36-2 7 9-7m-7-13h21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="23" r="4.5" fill="#d19efa" stroke="#f4edff" stroke-width="2"/>',
   'delay':'<path d="M4 16h20l6 10h12M4 35h20l6-9" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="26" r="4.5" fill="#68cbab" stroke="#effff8" stroke-width="2"/>'
 };
+// SVG is illustrative; all pointer actions also have visible accessible ranges.
+function pointerDrag(svg, starts, moves, ends) {
+  let action=null, captured=null;
+  const local=e=>{
+    const m=svg.getScreenCTM();
+    return m ? new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()) : null;
+  };
+  svg.addEventListener('pointerdown',e=>{
+    if(action || e.button!==0 || !e.isPrimary)return;
+    const target=e.target.closest('[data-drag]'),p=local(e);
+    if(!target||!p)return;
+    action=starts(target.dataset.drag,p);
+    if(action==null)return;
+    captured=e.pointerId;svg.setPointerCapture(captured);e.preventDefault();
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(action==null || e.pointerId!==captured)return;
+    const p=local(e);if(p)moves(action,p);
+  });
+  function finish(e) {
+    if(action==null || e.pointerId!==captured)return;
+    const last=action;action=null;captured=null;
+    if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);
+    ends(last);
+  }
+  svg.addEventListener('pointerup',finish);
+  svg.addEventListener('pointercancel',finish);
+  svg.addEventListener('lostpointercapture',finish);
+}

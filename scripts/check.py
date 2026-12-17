@@ -9,7 +9,7 @@ from build import ROOT, page, read
 
 required={
  'index.html','README.md','README.en.md','VERSION','LICENSE','NOTICE.md','CHANGELOG.md',
- 'CONTRIBUTING.md','SECURITY.md','docs/NOTES.md','tests/README.md','tests/model.test.cjs',
+ 'CONTRIBUTING.md','SECURITY.md','docs/NOTES.md','docs/ROADMAP.md','docs/STAR-HISTORY.md','assets/readme/star-history.png','tests/README.md','tests/model.test.cjs',
  'assets/mark.svg','assets/audio/README.md','assets/readme/hero-en.png',
  'assets/readme/hero-zh.png','assets/readme/hero-social.png','scripts/banner.py',
  'assets/readme/card-01.png','assets/readme/card-02.png','assets/readme/card-03.png',
@@ -49,7 +49,7 @@ def verify():
             b=p.read_bytes()
             assert b.startswith(b'\x89PNG\r\n\x1a\n') and len(b)<2_000_000,f'Bad PNG: {name}'
             w,h=struct.unpack('>II',b[16:24])
-            assert w>=900 and h>=350,f'Unexpected image dimensions: {w} × {h}'
+            assert w>=900 and h>=(330 if p.name=='star-history.png' else 350),f'Unexpected image dimensions: {w} × {h}'
         elif suffix=='.mp3':
             b=p.read_bytes()
             assert p.stem in audios and 2000<len(b)<50_000,f'Unexpected audio track: {name}'

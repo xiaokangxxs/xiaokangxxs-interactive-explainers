@@ -1,14 +1,16 @@
 ---
-name: 问题反馈 / Report an issue
-about: 内容纠错、操作异常、排版问题 / Corrections, interactions or layout
+name: 卡片问题 / Card issue
+about: 反馈计算、口语、拖动、键盘或显示问题
 ---
 
 **哪一张卡？ / Which card?**
 
-**重现步骤 / Steps to reproduce**
+**你改变了什么？例如「60° → 20°」。 / What did you change?**
 
-**实际结果和预期结果 / Actual and expected results**
+**实际结果 / Actual result**
 
-**来源，或设备和浏览器 / Primary source, or device and browser**
+**预期结果与依据 / Expected result and source**
 
-<!-- 仅给出虚构示例。不要粘贴密码、个人信息、真实工作记录或系统配置。 -->
+**设备、浏览器和版本 / Device, browser, version**
+
+<!-- 可附无敏感内容的截图。不要粘贴口令、个人资料或真实项目记录。 -->

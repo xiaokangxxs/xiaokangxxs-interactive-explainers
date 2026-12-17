@@ -1,38 +1,40 @@
 <p align="right"><a href="README.md">中文</a> · <strong>English</strong></p>
 
-![Interactive Explainers by xiaokangxxs](assets/readme/hero-en.png)
+![Interactive Explainers · Field Notes](assets/readme/hero-en.png)
 
 # Interactive Explainers · 小康看懂卡
 
-What happens between two diagrams in a textbook? What can you say when you miss something on the phone? If two tasks can each slip by a day, when does the delivery date actually move?
+**Make a guess. Then change one thing.** Raise the Sun, take your turn in a phone call, or move a task on the timeline. Three questions you can work through for yourself.
 
-The first edition has three cards. Make a prediction, then change one thing.
+[**Try online**](https://xiaokangxxs.github.io/xiaokangxxs-interactive-explainers/) · [**Download offline HTML**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/raw/refs/heads/main/index.html) · [Browser previews](#browser-previews) · [Assumptions and limits](docs/NOTES.md) · [Roadmap](docs/ROADMAP.md)
 
-[**Download the offline HTML**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/raw/refs/heads/main/index.html) · [Preview](#preview) · [Assumptions and limits](docs/NOTES.md) · [Contribute a card](CONTRIBUTING.md)
+Open `index.html` in any recent browser, or choose **Code → Download ZIP** and open it after extracting. No setup, account, or connection is needed. The interface is in Simplified Chinese.
 
-## Quick start
+## Browser previews
 
-Download `index.html` and open it in a browser. Or choose **Code → Download ZIP**, extract it, and double-click `index.html`. No installation, server, or account is needed. The interface is in Simplified Chinese.
+### 01 · Sun and shadow
 
-Try the first card: raise the Sun from **30° to 60°**. The reference shadow stays in place while the new one shrinks from **1.73 m to 0.58 m**.
+Drag the Sun or choose **60°**. The shadow shrinks from **1.73 m** at 30° to **0.58 m**, with the old length marked for comparison.
 
-## Preview
+[![The shadow card running in a browser at 60 degrees](assets/readme/card-01.png)](assets/readme/card-01.png)
 
-| Card | Try this | Look for |
-| :--- | :--- | :--- |
-| 01 · Sun and shadow | Change the elevation angle or double the pole height | Compare the shadow with the 30° reference |
-| 02 · Sorry, could you repeat that? | Listen first, reply out loud, and then hear an example | Normal and slower playback, replayable phrases, captions, and two scenarios |
-| 03 · Which task delays delivery? | Delay A or B separately, then delay both | The dependency join, delivery day, and critical path |
+### 02 · Could you say that again?
 
-[![The shadow card at 60 degrees](assets/readme/card-01.png)](assets/readme/card-01.png)
-[![The hotel call setup and example reply](assets/readme/card-02.png)](assets/readme/card-02.png)
-[![Delivery moves to day six as task B starts a day late](assets/readme/card-03.png)](assets/readme/card-03.png)
+Listen to the front desk, try replying, then reveal the example. Switch to the train station for a variation. Bilingual captions are available without sound.
 
-These screenshots show the working offline demo. The English audio is bundled synthetic speech with text alternatives, not a human performance. Slower playback uses the same recordings. The page does not record or score speech. The scheduling example is fictional; this release does not include a WeChat Mini Program.
+[![The dialogue card running in a browser](assets/readme/card-02.png)](assets/readme/card-02.png)
 
-## Build and test
+### 03 · Which task delays delivery?
 
-Python 3.8+ (standard library only). The independent model tests also use Node.js 18+ and its built-in test runner.
+Drag either task directly. If A alone starts a day late, delivery stays on day **5**. If B alone starts a day late, delivery moves to day **6**.
+
+[![The scheduling card running in a browser, showing delivery on day six](assets/readme/card-03.png)](assets/readme/card-03.png)
+
+> These screenshots show the working offline page. The English audio is bundled synthetic speech, not a human performance or pronunciation assessment. The scheduling example is fictional. This release does not include a WeChat Mini Program.
+
+## Build and contribute
+
+Build with Python 3.8+ (standard library only) and run model tests with Node.js 18+. No npm packages are required.
 
 ```sh
 python3 scripts/build.py
@@ -40,6 +42,12 @@ node --test tests/model.test.cjs
 python3 scripts/check.py
 ```
 
-[Changelog](CHANGELOG.md) · [Privacy](SECURITY.md) · [Test guide](tests/README.md) · [Credits and asset rights](NOTICE.md)
+[Report an issue](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Testing](tests/README.md) · [Changelog](CHANGELOG.md)
 
-Source code: [MIT](LICENSE). See the notice for brand and audio assets. Maintained by [xiaokangxxs](https://github.com/xiaokangxxs).
+Source code: [MIT](LICENSE). See the [privacy notice](SECURITY.md) and [asset credits](NOTICE.md).
+
+## Star History
+
+[![GitHub snapshot: zero stars as of December 17, 2026; no trend data yet](assets/readme/star-history.png)](https://www.star-history.com/?repos=xiaokangxxs%2Fxiaokangxxs-interactive-explainers&type=date)
+
+[Open Star History](https://www.star-history.com/?repos=xiaokangxxs%2Fxiaokangxxs-interactive-explainers&type=date) · [Snapshot source and update instructions](docs/STAR-HISTORY.md)

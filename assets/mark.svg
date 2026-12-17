@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
-  <title>两层知识卡与可移动的观察点</title>
-  <rect x="2" y="11" width="36" height="39" rx="9" transform="rotate(-11 20 31)" fill="#94C4FF"/>
-  <rect x="13" y="4" width="38" height="45" rx="10" fill="#154CEA" stroke="#fff" stroke-width="2"/>
-  <path d="M19 34 Q26 34 31 25 T45 16" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
-  <circle cx="32" cy="24" r="6" fill="#ACFFDA" stroke="#154CEA" stroke-width="2.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>观察手记 · 光线弧</title>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#142b36"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="11" stroke="#577278" stroke-width="1"/>
+  <path d="M13 45h38M23 45V25l22 20m-25-9h-4m34-18h4m-2-2v4" stroke="#dfbb85" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="23" cy="25" r="5.7" fill="#e6b57c"/>
+  <circle cx="45" cy="45" r="3" fill="#9ccccc" stroke="#142b36" stroke-width="1.4"/>
 </svg>

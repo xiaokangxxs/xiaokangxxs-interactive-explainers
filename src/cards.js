@@ -1,55 +1,80 @@
 const shadowCard = {
   id:'shadow', label:'课本动一下', sub:'太阳与影子', series:'课本动一下 · 几何模型', theme:'sun',
   question:'太阳越高，影子为什么越短？',
-  premise:'地面水平、杆子竖直，太阳光视为平行光。拖动高度角，比较虚线标出的 30° 影长。',
-  challenge:'如果同一角度下，杆高翻倍？',
-  answer:'影子也会变成两倍。在 45° 时，1 米杆的影子为 1 米，2 米杆的影子为 2 米。前提依然是平地、直杆、平行光。',
+  premise:'让太阳升高，看光线落点和 30° 的旧影如何分开。',
+  challenge:'同一角度，杆高翻倍会怎样？',
+  answer:'影长也翻倍。45° 时，1 米杆的影子为 1 米，2 米杆的影子为 2 米。条件是地面水平、杆竖直、太阳光近似平行。计算式是影长 = 杆高 ÷ tan(高度角)。',
   start:()=>({deg:30,height:1,compare:true}),
   mount(scene,controls,state) {
-    const dial=slider('altitude','太阳高度角', state.deg, 20,80,n=>n+'°',(n,announce)=>{state.deg=n;paint(announce);});
-    const angleButtons=[30,45,60].map(n=>button(n+'°',()=>{state.deg=n;dial.update(n);paint(true);},'pill',{'aria-pressed':'false'}));
-    const height=button('',()=>{state.height=3-state.height;paint(true);},'pill',{'aria-pressed':'false'});
-    const compare=button('对照 30°',()=>{state.compare=!state.compare;paint(true);},'pill',{'aria-pressed':'true'});
-    controls.append(dial.wrap,tag('div',{class:'control-row'},[...angleButtons,height,compare]));
-    // One fixed scale for every frame and both pole heights.
+    const dial=slider('altitude','太阳高度角',state.deg,20,80,n=>n+'°',(n,a)=>{state.deg=n;paint(a)});
+    const angles=[30,45,60].map(n=>button(n+'°',()=>update(n,true),'pill',{'aria-pressed':'false'}));
+    const height=button('',()=>{state.height=3-state.height;paint(true)},'pill',{'aria-pressed':'false'});
+    const compare=button('30° 旧影',()=>{state.compare=!state.compare;paint(true)},'pill',{'aria-pressed':'true'});
+    controls.append(dial.wrap,tag('div',{class:'control-row'},[...angles,height,compare]));
+    const origin=173,floor=233;
+    const ticks=Array.from({length:7},(_,i)=>`<path d="M${origin+i*56} 233v8" stroke="#9bb0ae"/><text x="${origin+i*56}" y="257" text-anchor="middle" fill="#d2dcd4">${i} m</text>`).join('');
+    scene.innerHTML=`<svg viewBox="0 0 559 281" aria-hidden="true">
+      <defs>
+        <linearGradient id="observatory" x2="0" y2="1"><stop stop-color="#1a3945"/><stop offset="1" stop-color="#0d222c"/></linearGradient>
+        <radialGradient id="light-halo"><stop stop-color="#ffc074" stop-opacity=".45"/><stop offset="1" stop-color="#ffc074" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sun-disc" cx=".3" cy=".28" r=".78"><stop stop-color="#fff3cf"/><stop offset=".55" stop-color="#f9c381"/><stop offset="1" stop-color="#d98e52"/></radialGradient>
+        <linearGradient id="shadow-fill" x2="1"><stop stop-color="#92c2b5"/><stop offset="1" stop-color="#5f918d"/></linearGradient>
+        <pattern id="observatory-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8eb0ae" stroke-width=".56" opacity=".38"/></pattern>
+      </defs>
+      <rect width="559" height="281" fill="url(#observatory)"/><rect width="559" height="281" fill="url(#observatory-grid)"/>
+      <path d="M26 233H534M26 247h109" stroke="#a4b7ac" opacity=".7" stroke-width=".82"/>
+      <path d="M26 26h12m-6-6v12m486 0h12m-6-6v12" stroke="#97b5b7" opacity=".8"/>
+      <g font-family="monospace" font-size="11" letter-spacing=".28">${ticks}<text x="36" y="43" fill="#b8c9c7" letter-spacing="1.5">ELEVATION</text><text x="36" y="60" fill="#d6c3a2">平地 / 平行光</text></g>
+      <g id="shadow-live"></g></svg>`;
+    const svg=scene.firstElementChild;
+    const live=scene.querySelector('#shadow-live');
+    function update(n,announce) {state.deg=n;dial.update(n);paint(announce);}
     function paint(announce) {
-      const h=55*state.height, origin=131, floor=226, top=floor-h;
-      const length=TK.shadow(state.deg,state.height), end=origin+length*55;
-      const base=TK.shadow(30,state.height), baseEnd=origin+base*55;
-      const sunX=origin-57*Math.cos(state.deg*Math.PI/180),sunY=top-57*Math.sin(state.deg*Math.PI/180);
-      scene.innerHTML=`<svg viewBox="0 0 490 276" aria-hidden="true">
-        <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f4f7ff"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
-        <pattern id="sun-grid" width="27.5" height="27.5" patternUnits="userSpaceOnUse"><path d="M27.5 0H0V27.5" fill="none" stroke="#5373ad" opacity=".12"/></pattern>
-        <linearGradient id="shade"><stop stop-color="#2a58f0"/><stop offset="1" stop-color="#87a8f5"/></linearGradient></defs>
-        <rect width="490" height="276" fill="url(#sky)"/><rect width="490" height="276" fill="url(#sun-grid)"/>
-        <path d="M40 ${floor}H462" stroke="#8d9bbb" stroke-width="1.5"/>
-        ${[0,1,2,3,4,5,6].map(i=>`<path d="M${origin+i*55} ${floor}v8" stroke="#a3aec5"/><text x="${origin+i*55}" y="251" text-anchor="middle" fill="#667791" font-size="12">${i} m</text>`).join('')}
-        ${state.compare?`<path d="M${origin} ${floor-10}H${baseEnd.toFixed(2)}" stroke="#92703a" stroke-width="2" stroke-dasharray="5 5"/><path d="M${baseEnd.toFixed(2)} ${floor-26}V${floor}" stroke="#92703a" stroke-dasharray="3 3"/><text x="${baseEnd.toFixed(2)}" y="${floor-31}" text-anchor="middle" font-size="12" fill="#74571e">30° 对照</text>`:''}
-        <path d="M${origin} ${floor}H${end.toFixed(2)}" stroke="url(#shade)" stroke-width="8" stroke-linecap="round"/>
-        <path d="M${sunX.toFixed(2)} ${sunY.toFixed(2)}L${end.toFixed(2)} ${floor}" stroke="#bd7e20" stroke-width="1.8"/>
-        <path d="M${origin} ${floor}V${top}" stroke="#112b5f" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="${sunX.toFixed(2)}" cy="${sunY.toFixed(2)}" r="14" fill="#ffd47d" stroke="#cc8b27" stroke-width="1.5"/>
-        <circle cx="${end.toFixed(2)}" cy="${floor}" r="5" fill="#154cea" stroke="white" stroke-width="1.5"/>
-        <text x="${origin-10}" y="${top+22}" text-anchor="end" fill="#213e71" font-weight="700" font-size="13">${state.height} m</text>
-        <path d="M${end-25} ${floor}A25 25 0 0 1 ${end-25*Math.cos(state.deg*Math.PI/180)} ${floor-25*Math.sin(state.deg*Math.PI/180)}" fill="none" stroke="#bd7e20" stroke-width="1.4"/>
-        <text x="463" y="30" text-anchor="end" fill="#74571e" font-weight="700" font-size="13">${state.deg}° · 高度角</text></svg>`;
-      angleButtons.forEach((el,i)=>el.setAttribute('aria-pressed',String([30,45,60][i]===state.deg)));
-      height.textContent=state.height===1?'杆高 1 m':'杆高 2 m';
+      // Horizontal and vertical dimensions share the same physical scale (56 px per meter).
+      const topPhysical=floor-56*state.height;
+      const radians=state.deg*Math.PI/180;
+      const length=TK.shadow(state.deg,state.height), end=origin+length*56;
+      const baseline=TK.shadow(30,state.height), oldEnd=origin+baseline*56;
+      const arc=92, sx=origin-arc*Math.cos(radians),sy=topPhysical-arc*Math.sin(radians);
+      const toFixed=n=>n.toFixed(2);
+      live.innerHTML=`
+        <path d="M${origin-arc*Math.cos(Math.PI/9)} ${topPhysical-arc*Math.sin(Math.PI/9)} A${arc} ${arc} 0 0 1 ${origin-arc*Math.cos(Math.PI*4/9)} ${topPhysical-arc*Math.sin(Math.PI*4/9)}" fill="none" stroke="#dfb781" stroke-width="1.2" stroke-dasharray="3 5" opacity=".82"/>
+        ${state.compare?`<path d="M${origin} 215H${oldEnd}v18" stroke="#e3bf8c" stroke-width="1.4" stroke-dasharray="5 5" fill="none"/><text x="${oldEnd}" y="205" text-anchor="middle" font-size="11" fill="#f0d3a3">30° 旧影</text>`:''}
+        <path d="M${origin} ${floor}H${end}" stroke="url(#shadow-fill)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M${sx} ${sy}L${end} ${floor}" stroke="#f3c084" stroke-width="1.5"/>
+        <path d="M${origin} ${floor}V${topPhysical}" stroke="#e1ecdb" stroke-width="6" stroke-linecap="round"/>
+        <path d="M${origin} ${floor-9}h9v9" stroke="#b8c8b9" stroke-width="1" fill="none" opacity=".7"/>
+        <circle cx="${origin}" cy="${topPhysical}" r="3" fill="#ffe1ad"/>
+        <circle cx="${end}" cy="${floor}" r="5.2" fill="#c7ede0" stroke="#0c222b" stroke-width="1.8"/>
+        <text x="${origin-11}" y="${topPhysical+21}" text-anchor="end" fill="#e5ebdc" font-size="12" font-weight="700">${state.height} m</text>
+        <path d="M${end-21} ${floor} A21 21 0 0 1 ${end-21*Math.cos(radians)} ${floor-21*Math.sin(radians)}" fill="none" stroke="#f3c084" stroke-width="1.2"/>
+        <g data-drag="sun" transform="translate(${sx} ${sy})">
+          <circle r="33" fill="url(#light-halo)" pointer-events="none"/><circle r="24" class="grab-ring" fill="none" stroke="#f4c08b" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle r="13" fill="url(#sun-disc)" stroke="#fae4b3" stroke-width="1"/><circle r="22" fill="transparent"/>
+        </g>
+        <text x="522" y="58" fill="#f7d4a3" text-anchor="end" font-family="monospace" font-size="22">${state.deg}°</text>`;
+      angles.forEach((el,i)=>el.setAttribute('aria-pressed',String([30,45,60][i]===state.deg)));
+      height.textContent='杆高 '+state.height+' m';
       height.setAttribute('aria-label','杆高 '+state.height+' 米，点击切换');
       height.setAttribute('aria-pressed',state.height===2);
       compare.setAttribute('aria-pressed',state.compare);
-      const answer=length.toFixed(2)+' 米';
-      showResult('影长 · '+state.deg+'°'+(state.compare?' / 对照 '+base.toFixed(2)+' 米':''),answer,
-        '光线、直杆和地面围出一个直角三角形。杆高不变时，光线越陡，杆顶的光线就越早碰到地面。影长 = 杆高 ÷ tan(太阳高度角)。');
-      if(announce) changed(state.deg+' 度，杆高 '+state.height+' 米，影长 '+answer);
+      const result=toFixed(length)+' 米';
+      showResult('高度角 '+state.deg+'°'+(state.compare?' · 旧影 '+toFixed(baseline)+' 米':''),result,'光线越陡，从杆顶出发就越快碰到地面。杆高不变，影子便缩短。');
+      if(announce)changed(state.deg+' 度，杆高 '+state.height+' 米，影长 '+result);
     }
+    pointerDrag(svg,()=>true,(_,p)=>{
+      const top=floor-56*state.height;
+      const angle=Math.round(Math.atan2(top-p.y,origin-p.x)*180/Math.PI);
+      const next=Math.max(20,Math.min(80,angle));
+      if(next!==state.deg)update(next,false);
+    },()=>paint(true));
     paint(false);
   }
 };
 const repeatCard = {
   id:'repeat', label:'场景英语', sub:'电话里没听清', series:'场景英语 · 英语合成示例', theme:'violet',
   question:'刚才没听清，怎么请对方再说一遍？',
-  premise:'先听对方一句。轮到你时，试着说一句，再看示范。页面不录音，也不打分。',
+  premise:'听一句，自己接话，再跟示范对照。',
   challenge:'听清了每个词，但没懂意思呢？',
   answer:'这时请对方解释更合适，比如 “What do you mean by that?”；听不清是请重复，速度太快可以请对方放慢，名字写法不确定则请对方拼写。',
   start:()=>({scene:0,slow:false,caption:false,revealed:false,reply:false,phase:'listen'}),
@@ -61,18 +86,19 @@ const repeatCard = {
     const phrase='Could you say that again, please?';
     const sceneContent=tag('div',{class:'call'});
     const sceneTitle=tag('div',{class:'call-title'},[
-      tag('span',{class:'call-dot','aria-hidden':'true',text:'●'}),
+      tag('span',{class:'call-dot','aria-hidden':'true',text:'☎'}),
       tag('div',{},[tag('small',{text:c.label}),tag('strong',{text:c.role})]),
-      tag('span',{class:'call-badge',text:'对话模拟'})
+      tag('span',{class:'call-badge',text:'LOCAL AUDIO'})
     ]);
     const message=tag('div',{class:'call-message'});
     const prompt=tag('div',{class:'call-prompt'});
-    sceneContent.append(sceneTitle,message,prompt);
+    const steps=tag('ol',{class:'call-steps','aria-label':'练习进度'},['01 听一句','02 自己接','03 对照'].map(text=>tag('li',{text})));
+    sceneContent.append(sceneTitle,steps,message,prompt);
     scene.append(sceneContent);
     const tools=tag('div',{class:'call-tools'});
     const parts=tag('div',{class:'control-row phrase-parts','aria-label':'逐段重听'});
     const actions=tag('div',{class:'control-row'});
-    const status=tag('p',{class:'micronote','aria-live':'polite',text:'合成英语示例 · 不会录音'});
+    const status=tag('p',{class:'micronote','aria-live':'polite',text:'合成英语 · 不录音'});
     function setStatus(text) { if(active) status.textContent=text; }
     function clearPlayback() {
       ticket++;
@@ -155,16 +181,18 @@ const repeatCard = {
       caption.textContent=state.caption?'隐藏台词':'显示台词';
       message.replaceChildren(
         tag('small',{text:state.reply?'对方回应':'对方先说'}),
-        tag('p',{lang:state.caption?'en':'zh-CN',text:state.caption?(state.reply?c.answer:c.intro):'台词已隐藏 · 点击下方「显示台词」'})
+        tag('p',{lang:state.caption?'en':'zh-CN',text:state.caption?(state.reply?c.answer:c.intro):'台词已隐藏'})
       );
       if(state.caption) message.append(tag('small',{text:state.reply?c.answerZh:c.introZh}));
-      prompt.replaceChildren(tag('small',{text:state.revealed?'示范 · 你可以这样说':'轮到你'}),tag('p',{lang:state.revealed?'en':'zh-CN',text:state.revealed?phrase:'刚才没听清？试着请对方再说一次。'}));
+      prompt.replaceChildren(tag('small',{text:state.revealed?'示范 · 你可以这样说':'轮到你'}),tag('p',{lang:state.revealed?'en':'zh-CN',text:state.revealed?phrase:'试着请对方再说一次。'}));
       sample.hidden=state.revealed;
       sampleAudio.hidden=reply.hidden=parts.hidden=!state.revealed;
       other.textContent='换场景 · '+TK.dialogue[1-state.scene].label;
-      const currentText=state.revealed?'礼貌请求重复':state.phase==='your-turn'?'现在轮到你':'先听对方';
-      showResult('听 · 说 · 对照',currentText,
-        '漏听了刚才的话，可以礼貌地请对方重复；用 could you 和 please 表达请求。语音是合成示例，放慢版为同一音频变速。逐段重听是分开合成的，不等于自然语流。');
+      const currentText=state.revealed?'请重复一次':state.phase==='your-turn'?'现在轮到你':'先听对方';
+      const stage=state.revealed?2:state.phase==='your-turn'?1:0;
+      [...steps.children].forEach((li,i)=>{if(i===stage)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+      showResult('当前练习',currentText,
+        '漏听了刚才的话，就请对方重复。Could you 和 please 让请求更礼貌。');
       if(announce)changed(state.caption ? currentText+'。'+(state.reply?c.answerZh:c.introZh):currentText);
     }
     const pauseOnHide=()=>{
@@ -176,48 +204,72 @@ const repeatCard = {
   }
 };
 const delayCard = {
-  id:'delay', label:'职场实用', sub:'两条任务谁要先催', series:'职场实用 · 简化排期模型', theme:'mint',
+  id:'delay', label:'职场实用', sub:'哪件事会拖晚交付', series:'职场实用 · 简化排期模型', theme:'mint',
   question:'同样晚一天，哪件事会拖晚交付？',
-  premise:'A、B 同时可开始。C 联合验证占 1 天，必须等 A、B 都完成。不计节假日、加班和资源冲突。',
-  challenge:'如果 A、B 的基础工期互换？',
-  answer:'不带任何延迟时，A 变成 4 天、B 变成 2 天，A 就变成瓶颈。试试「互换工期」，再分别增加 1 天核对。关键取决于谁最晚结束。',
+  premise:'A 和 B 并行。两条都结束了，C 才能开始。',
+  challenge:'把 A、B 的基础工期互换呢？',
+  answer:'基准会变为 A 4 天、B 2 天，A 变成瓶颈。用「互换工期」核对。现实还要考虑节假日、缓冲和资源冲突。',
   start:()=>({a:0,b:0,swapped:false}),
   mount(scene,controls,state) {
     const label=n=>n+' 天';
-    const a=slider('delay-a','A · 资料确认晚开',state.a,0,4,label,(n,announce)=>{state.a=n;paint(announce);});
-    const b=slider('delay-b','B · 环境准备晚开',state.b,0,4,label,(n,announce)=>{state.b=n;paint(announce);});
-    const swap=button('互换工期',()=>{state.swapped=!state.swapped;paint(true);},'pill',{'aria-pressed':'false'});
-    const preset=(delayA,delayB)=>{state.a=delayA;state.b=delayB;a.update(delayA);b.update(delayB);paint(true);};
+    const a=slider('delay-a','A · 资料确认晚开',state.a,0,4,label,(n,announce)=>setDelay('a',n,announce));
+    const b=slider('delay-b','B · 环境准备晚开',state.b,0,4,label,(n,announce)=>setDelay('b',n,announce));
+    const swap=button('互换工期',()=>{state.swapped=!state.swapped;paint(true)},'pill',{'aria-pressed':'false'});
+    const preset=(delayA,delayB)=>{state.a=delayA;state.b=delayB;a.update(delayA);b.update(delayB);paint(true)};
     controls.append(a.wrap,b.wrap,tag('div',{class:'control-row'},[
       button('仅 A 晚 1 天',()=>preset(1,0),'pill'),
-      button('仅 B 晚 1 天',()=>preset(0,1),'pill'),
-      swap
+      button('仅 B 晚 1 天',()=>preset(0,1),'pill'),swap
     ]));
+    const x=n=>89+48*n;
+    scene.innerHTML=`<svg viewBox="0 0 559 261" aria-hidden="true">
+      <defs>
+        <linearGradient id="time-bg" x2="1" y2="1"><stop stop-color="#223f42"/><stop offset="1" stop-color="#0f242f"/></linearGradient>
+        <linearGradient id="critical" x2="1"><stop stop-color="#f5d1a3"/><stop offset="1" stop-color="#d89e62"/></linearGradient>
+        <pattern id="time-dot" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#b1d3cc" opacity=".34"/></pattern>
+      </defs>
+      <rect width="559" height="261" fill="url(#time-bg)"/><rect width="559" height="261" fill="url(#time-dot)"/>
+      <g fill="#deebe3" font-family="monospace" font-size="11">
+        <text x="27" y="90">资料</text><text x="27" y="139">环境</text><text x="27" y="186">验证</text><text x="27" y="239">天</text>
+        ${Array.from({length:10},(_,i)=>`<path d="M${x(i)} 55V218" stroke="#9cbeb8" stroke-opacity=".5" stroke-dasharray="3 5"/><text x="${x(i)}" y="239" text-anchor="middle">${i}</text>`).join('')}
+      </g>
+      <path d="M${x(5)} 42V219" stroke="#aac2b6" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <text x="${x(5)-7}" y="29" text-anchor="end" fill="#dfe7d9" font-size="12">基准交付 · 第 5 天</text>
+      <g id="time-live"></g></svg>`;
+    const svg=scene.firstElementChild,live=scene.querySelector('#time-live');
+    function setDelay(l,n,announce) {
+      state[l]=n;
+      (l==='a'?a:b).update(n);
+      paint(announce);
+    }
     function paint(announce) {
       const s=TK.schedule(state.a,state.b,state.swapped);
-      const x=n=>77+42*n, y=[72,121,180];
-      const points=(from,to,row)=>`M${x(from)} ${row}H${x(to)}`;
-      const criticalA=s.critical.includes('A'), criticalB=s.critical.includes('B');
-      const critical=s.critical==='AB'?'A、B 同时到达汇合点':s.critical+' 最晚到达汇合点';
-      const segment=(start,end,row,name,critical)=>`<path d="M${x(start+0.15)} ${row}H${x(end-0.15)}" stroke="${critical?'#154cea':'#448775'}" stroke-width="26" stroke-linecap="round"/><text x="${x((start+end)/2)}" y="${row+5}" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">${name}</text>`;
-      scene.innerHTML=`<svg viewBox="0 0 490 251" aria-hidden="true">
-        <defs><linearGradient id="plan-bg" x2="1" y2="1"><stop stop-color="#f5fffa"/><stop offset="1" stop-color="#eef6f7"/></linearGradient></defs>
-        <rect width="490" height="251" fill="url(#plan-bg)"/>
-        ${Array.from({length:10},(_,i)=>`<path d="M${x(i)} 51V214" stroke="#c8ddda" stroke-dasharray="3 5"/><text x="${x(i)}" y="233" text-anchor="middle" fill="#48665f" font-size="12">${i}</text>`).join('')}
-        <path d="M${x(5)} 43V212" stroke="#74695f" stroke-width="1.4" stroke-dasharray="4 5"/>
-        <text x="${x(5)-5}" y="30" text-anchor="end" fill="#604c3c" font-size="12">基准交付 · 第 5 天</text>
-        <path d="M${x(s.join)} 49V180M${x(s.endA)} 72H${x(s.join)}M${x(s.endB)} 121H${x(s.join)}" fill="none" stroke="#45647c" stroke-width="1.6"/>
-        <path d="${points(0,state.a,72)} ${points(0,state.b,121)}" fill="none" stroke="#858f9a" stroke-width="3" stroke-dasharray="3 4"/>
-        ${segment(state.a,s.endA,72,'A',criticalA)} ${segment(state.b,s.endB,121,'B',criticalB)} ${segment(s.join,s.delivery,180,'C',true)}
-        <path d="M${x(s.delivery)} 159V201" stroke="#154cea" stroke-width="2"/><circle cx="${x(s.delivery)}" cy="180" r="5" fill="#9ff1d2" stroke="#154cea" stroke-width="1.4"/>
-        <text x="27" y="78" fill="#274c44" font-size="13">资料</text><text x="27" y="127" fill="#274c44" font-size="13">环境</text><text x="27" y="186" fill="#274c44" font-size="13">验证</text>
-        <text x="27" y="233" fill="#274c44" font-size="12">天</text>
-      </svg>`;
+      const critical=s.critical==='AB'?'A、B 同时完成':s.critical+' 最晚完成';
+      const yA=85,yB=134,yC=181;
+      const segment=(start,end,row,name,key,loud)=>{
+        const left=x(start)+1,right=x(end)-1,cx=(left+right)/2;
+        return `<g${key?' data-drag="'+key+'"':''}><rect x="${left}" y="${row-13}" width="${right-left}" height="26" rx="5" fill="${loud?'url(#critical)':'#97bdb2'}"/>
+          ${key?`<path class="grab-ring" d="M${left+10} ${row-4}v8m4-8v8m4-8v8" stroke="#23352f" stroke-width="1.2"/>`:''}
+          <text x="${cx+(key?6:0)}" y="${row+4}" text-anchor="middle" fill="#172a31" font-weight="750" font-size="13">${name}</text>
+          ${key?`<rect x="${left-3}" y="${row-20}" width="${right-left+6}" height="40" fill="transparent"/>`:''}</g>`;
+      };
+      live.innerHTML=`
+        <text x="528" y="29" text-anchor="end" fill="#edc18d" font-size="12">交付 · 第 ${s.delivery} 天</text>
+        <path d="M${x(s.join)} 52V${yC}M${x(s.endA)} ${yA}H${x(s.join)}M${x(s.endB)} ${yB}H${x(s.join)}" fill="none" stroke="#b6d9d0" stroke-width="1.5"/>
+        <path d="M${x(0)} ${yA}H${x(state.a)}M${x(0)} ${yB}H${x(state.b)}" fill="none" stroke="#c4d9d0" stroke-width="2" stroke-dasharray="4 4"/>
+        ${segment(state.a,s.endA,yA,s.critical.includes('A')?'A · 关键':'A','a',s.critical.includes('A'))}
+        ${segment(state.b,s.endB,yB,s.critical.includes('B')?'B · 关键':'B','b',s.critical.includes('B'))}
+        ${segment(s.join,s.delivery,yC,'C',null,true)}
+        <path d="M${x(s.delivery)} 53V212" stroke="#f4c58f" stroke-width="1.1" opacity=".85"/>
+        <circle cx="${x(s.delivery)}" cy="${yC}" r="4.6" fill="#f9d5a9" stroke="#213b42" stroke-width="1.4"/> `;
       swap.setAttribute('aria-pressed',state.swapped);
-      showResult('交付日 · '+(s.delivery===5?'与基准相同':'比基准晚 '+(s.delivery-5)+' 天'),'第 '+s.delivery+' 天',
-        'A 在第 '+s.endA+' 天完成（工期 '+s.durationA+' 天），B 在第 '+s.endB+' 天完成（工期 '+s.durationB+' 天）。'+critical+'，所以 C 在第 '+s.join+' 天开工，再用 1 天交付。');
+      showResult(s.delivery===5?'和基准同一天':'比基准晚 '+(s.delivery-5)+' 天','第 '+s.delivery+' 天',
+        'A 第 '+s.endA+' 天完工，B 第 '+s.endB+' 天完工。'+critical+'，C 要等到第 '+s.join+' 天，再用 1 天。');
       if(announce)changed(critical+'，第 '+s.delivery+' 天交付。');
     }
+    pointerDrag(svg,(drag,p)=>({drag,startX:p.x,start:state[drag]}),(d,p)=>{
+      const value=Math.min(4,Math.max(0,d.start+Math.round((p.x-d.startX)/48)));
+      if(value!==state[d.drag])setDelay(d.drag,value,false);
+    },()=>paint(true));
     paint(false);
   }
 };

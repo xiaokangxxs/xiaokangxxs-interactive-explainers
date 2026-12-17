@@ -10,23 +10,55 @@
 <style>%%css%%</style>
 </head>
 <body>
+<a class="skip" href="#topics">跳到三张卡</a>
 <header class="mast"><div class="wrap mast-row">
   <a href="#shelf" class="identity" aria-label="小康看懂卡 · 返回卡片目录"><span aria-hidden="true" class="brand">%%mark%%</span>%%name%%</a>
   <span lang="en" class="edition">%%edition%%</span>
-  <button id="guide-open" type="button">使用说明 <span aria-hidden="true">↗</span></button>
+  <button id="guide-open" class="utility" type="button">使用说明 <span aria-hidden="true">↗</span></button>
 </div></header>
 <main class="wrap" id="shelf">
   <header class="hero">
-    <div class="issue"><span>Vol. 01</span><span class="dash"></span> 第一辑 · 三个问题</div>
-    <h1>把看不懂的地方，<wbr><em>动一下。</em></h1>
-    <p>拉高太阳、接一句英语，或者拖晚一项任务。先猜，再动手。</p>
+    <div class="hero-copy">
+      <p class="issue"><span>观察手记</span><span class="hair"></span><span lang="en">VOL. 01</span></p>
+      <h1>先猜一猜，<wbr>再<span>动一下</span>。</h1>
+      <p>把太阳拨高，接一句英语，或者拖晚一项任务。</p>
+    </div>
+    <svg class="hero-art" aria-hidden="true" viewBox="0 0 610 255">
+      <defs>
+        <radialGradient id="title-sun" cx=".36" cy=".33" r=".74"><stop stop-color="#fff4dc"/><stop offset=".52" stop-color="#f8c183"/><stop offset="1" stop-color="#b65e33"/></radialGradient>
+        <linearGradient id="title-shadow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6fa7b5" stop-opacity=".4"/><stop offset="1" stop-color="#6fa7b5" stop-opacity="0"/></linearGradient>
+        <pattern id="coverGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#8badb4" stroke-width=".55" opacity=".23" fill="none"/></pattern>
+        <radialGradient id="title-halo"><stop stop-color="#f0ac67" stop-opacity=".36"/><stop offset="1" stop-color="#f0ac67" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M31 204H580V242H31Z" fill="url(#coverGrid)"/>
+      <g stroke="#86a4a8" stroke-opacity=".25" fill="none">
+        <ellipse cx="383" cy="134" rx="190" ry="88" transform="rotate(-19 383 134)"/>
+        <ellipse cx="383" cy="134" rx="150" ry="66" transform="rotate(-19 383 134)"/>
+        <ellipse cx="383" cy="134" rx="118" ry="45" transform="rotate(-19 383 134)"/>
+        <path d="M50 205H563M236 221H557M178 236H514M308 54V238M542 54v184"/>
+      </g>
+      <circle cx="390" cy="98" r="103" fill="url(#title-halo)"/>
+      <circle cx="390" cy="98" r="62" fill="url(#title-sun)"/>
+      <path d="M345 76c26-24 82-30 95-5M331 99c22-13 96-28 120-5M334 115c36-13 97-18 116-8M341 130c26-12 84-14 99-8M353 145c20-8 57-9 74-5" stroke="#774321" stroke-opacity=".28" stroke-width="1" fill="none"/>
+      <path d="M256 204 492 204 556 234 202 234Z" fill="url(#title-shadow)"/>
+      <path d="M108 204H557M168 213H551" fill="none" stroke="#b4a886" stroke-opacity=".44"/>
+      <path d="M307 204v-54m0 0 103 54m0 0h101" stroke="#dcb283" stroke-width="1.5" fill="none"/>
+      <circle cx="307" cy="150" r="4" fill="#dcb283"/><circle cx="410" cy="204" r="4" fill="#a1d1ce"/>
+      <g fill="#a7bbba" font-family="monospace" font-size="9.5" letter-spacing="1.6"><text x="541" y="36" text-anchor="end">PLATE / 001</text><text x="546" y="227" text-anchor="end">LIGHT • SOUND • TIME</text></g>
+      <path d="M534 44h14m-7-7v14M209 96h12m-6-6v12" stroke="#b6c8c4" stroke-width="1"/>
+    </svg>
   </header>
+  <div class="shelf-label"><span>选一张开始</span><span lang="en">01–03 / FIELD NOTES</span></div>
   <nav id="topics" aria-label="三张卡片"></nav>
   <article id="lesson" aria-labelledby="question" hidden>
     <header class="headline"><div><p id="eyebrow"></p><h2 id="question" tabindex="-1"></h2><p id="premise"></p></div><button id="reset" class="outline" type="button"><span aria-hidden="true">↺</span> 复位</button></header>
     <div class="board">
-      <section class="demo" aria-label="互动区"><div id="scene"></div><div id="controls"></div></section>
+      <section class="demo" aria-label="互动区">
+        <header class="plate"><span id="plate-index"></span><span id="plate-hint"></span></header>
+        <div id="scene"></div><div id="controls"></div>
+      </section>
       <section class="notes" aria-label="观察与解释">
+        <p class="note-index"><span>观察结果</span><span lang="en">FIELD NOTES</span></p>
         <div class="readout"><p id="metric"></p><p id="result"></p></div>
         <div class="reason"><h3 id="reason-heading">为什么？</h3><p id="explanation"></p></div>
         <details id="transfer"><summary id="challenge"></summary><p id="answer"></p></details>
@@ -39,11 +71,13 @@
 </main>
 <footer class="site-footer wrap"><span>小康看懂卡 <span aria-hidden="true">/</span> %%version%%</span><span>离线使用 · 不收集个人信息</span></footer>
 <dialog id="guide" aria-labelledby="guide-title">
+  <p class="issue">三张卡 · 第 01 辑</p>
   <h2 id="guide-title">怎么玩？</h2>
   <p>%%intro%%</p>
-  <p>用 Tab 移动焦点，方向键调整滑块，空格或回车操作按钮。复位只还原当前卡；刷新还原整页。</p>
-  <p>英语语音是随页内置的合成示例；无需联网，也不录音。没声音时可显示台词。</p>
+  <p>拖图中的太阳或任务条，也可以用滑块和快捷按钮。键盘用 Tab 选择，方向键调滑块。复位只还原当前卡。</p>
+  <p>英语语音为随页内置的合成示例，不录音。没声音时可显示台词。</p>
   <button id="guide-close" type="button">知道了</button>
 </dialog>
 <script>'use strict'; %%js%%</script>
-</body></html>
+</body>
+</html>
