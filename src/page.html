@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>%%name%%</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,%%icon%%">
+<style>%%css%%</style>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-row">
+  <a href="#shelf" class="identity" aria-label="小康看懂卡 · 返回卡片目录"><span aria-hidden="true" class="brand">%%mark%%</span>%%name%%</a>
+  <span lang="en" class="edition">%%edition%%</span>
+  <button id="guide-open" type="button">使用说明 <span aria-hidden="true">↗</span></button>
+</div></header>
+<main class="wrap" id="shelf">
+  <header class="hero">
+    <div class="issue"><span>Vol. 01</span><span class="dash"></span> 第一辑 · 三个问题</div>
+    <h1>把看不懂的地方，<wbr><em>动一下。</em></h1>
+    <p>拉高太阳、接一句英语，或者拖晚一项任务。先猜，再动手。</p>
+  </header>
+  <nav id="topics" aria-label="三张卡片"></nav>
+  <article id="lesson" aria-labelledby="question" hidden>
+    <header class="headline"><div><p id="eyebrow"></p><h2 id="question" tabindex="-1"></h2><p id="premise"></p></div><button id="reset" class="outline" type="button"><span aria-hidden="true">↺</span> 复位</button></header>
+    <div class="board">
+      <section class="demo" aria-label="互动区"><div id="scene"></div><div id="controls"></div></section>
+      <section class="notes" aria-label="观察与解释">
+        <div class="readout"><p id="metric"></p><p id="result"></p></div>
+        <div class="reason"><h3 id="reason-heading">为什么？</h3><p id="explanation"></p></div>
+        <details id="transfer"><summary id="challenge"></summary><p id="answer"></p></details>
+      </section>
+    </div>
+    <footer class="sequence"><a href="#shelf">↑ 卡片目录</a><span id="position"></span><button type="button" id="next"></button></footer>
+  </article>
+  <p id="live" role="status" class="sr-only"></p>
+  <noscript>请启用 JavaScript 后重试。页面在本地运行，不需要联网。</noscript>
+</main>
+<footer class="site-footer wrap"><span>小康看懂卡 <span aria-hidden="true">/</span> %%version%%</span><span>离线使用 · 不收集个人信息</span></footer>
+<dialog id="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">怎么玩？</h2>
+  <p>%%intro%%</p>
+  <p>用 Tab 移动焦点，方向键调整滑块，空格或回车操作按钮。复位只还原当前卡；刷新还原整页。</p>
+  <p>英语语音是随页内置的合成示例；无需联网，也不录音。没声音时可显示台词。</p>
+  <button id="guide-close" type="button">知道了</button>
+</dialog>
+<script>'use strict'; %%js%%</script>
+</body></html>

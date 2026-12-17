@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+  <title>两层知识卡与可移动的观察点</title>
+  <rect x="2" y="11" width="36" height="39" rx="9" transform="rotate(-11 20 31)" fill="#94C4FF"/>
+  <rect x="13" y="4" width="38" height="45" rx="10" fill="#154CEA" stroke="#fff" stroke-width="2"/>
+  <path d="M19 34 Q26 34 31 25 T45 16" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
+  <circle cx="32" cy="24" r="6" fill="#ACFFDA" stroke="#154CEA" stroke-width="2.6"/>
+</svg>
