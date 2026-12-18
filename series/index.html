@@ -1,33 +1,49 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>小康看懂卡 · 首辑</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>小康看懂卡｜立体卡架</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#153830;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;min-height:100vh;min-height:100svh;display:grid;align-items:center}
-main{width:100%;max-width:1220px;margin:auto;padding:clamp(20px,5vw,60px)}
-header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-header{border-bottom:1px solid #26493330;padding:0 0 17px;font-size:13px;font-weight:650;letter-spacing:.1em}
-header span:last-child{font:600 12px monospace;letter-spacing:.1em}
-h1{font:700 clamp(30px,4.2vw,58px)/1.3 "Songti SC","STSong","Noto Serif CJK SC",serif;margin:32px 0 8px;letter-spacing:-.04em}
-p{margin:0 0 32px;font-size:clamp(14px,1.5vw,17px);line-height:1.7;color:#455853}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.1vw,30px);perspective:1300px}
-a{display:block;position:relative;text-decoration:none;color:inherit;transition:transform .35s;transform-style:preserve-3d}
-.art{display:block;background-image:url('preview.jpg');background-size:300% 100%;background-position:var(--x) center;aspect-ratio:600/688;border-radius:20px;box-shadow:0 15px 25px -20px #142f3066}
-.caption{display:flex;align-items:center;justify-content:space-between;font-weight:600;padding:15px 2px;font-size:14px}.caption b{font-size:21px;font-weight:500}
-footer{border-top:1px solid #26493330;margin-top:26px;padding:17px 0 0;color:#55675e;font-size:13px;line-height:1.6}
-a:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:20px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){a:hover{transform:translateY(-7px) rotateX(3deg) rotateY(-5deg)}}
-@media(max-width:740px){main{max-width:480px}nav{grid-template-columns:1fr}h1{margin-top:24px}p{margin-bottom:22px}}
+*{box-sizing:border-box}html{background:#f4f1e8}body{margin:0;color:#17342f;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1180px,calc(100% - 64px));margin:auto;padding:24px 0 34px}
+.mast,.bottom,.lede{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.mast{padding:0 0 17px;border-bottom:1px solid #acb6aa}
+.brand{font-weight:750;display:flex;align-items:center;gap:9px}
+.brand svg{width:25px;color:#26584c}.ed{color:#4a6158;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.1em}
+.lede{align-items:flex-end;padding:34px 0 25px}.lede p{max-width:25em;margin:0 0 7px;color:#4c6259;font-size:15px}
+h1{font:700 clamp(32px,5vw,70px)/1.12 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:-.065em;margin:0}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tile{min-width:0;display:flex;flex-direction:column;background:#fffdf7;border:1px solid #b4c0ae;border-radius:15px;padding:12px;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+a:focus-visible{outline:3px solid #a04f22;outline-offset:4px}
+.crop{display:block;overflow:hidden;border-radius:9px;position:relative;aspect-ratio:600/688;background:#e0eadf}
+.crop img{width:300%;height:100%;max-width:none;position:absolute;left:var(--shift);top:0}
+.tile:nth-child(2){--accent:#7d481e}.tile:nth-child(3){--accent:#245574}.tile:first-child{--accent:#246451}
+.copy{display:flex;flex:1;flex-direction:column;padding:13px 6px 3px}
+.meta{font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.06em;color:var(--accent)}
+h2{font:700 clamp(18px,2vw,27px)/1.35 "Songti SC",STSong,"Noto Serif CJK SC",serif;margin:6px 0 4px}
+.desc{font-size:14px;color:#415b51;margin:0 0 12px}
+.go{border-top:1px solid #d7ded2;margin-top:auto;padding-top:8px;color:var(--accent);font-weight:750;font-size:14px;display:flex;justify-content:space-between}
+.bottom{border-top:1px solid #acb6aa;margin-top:24px;padding:14px 0 0;color:#465e53;font-size:13px;flex-wrap:wrap}
+.bottom a{padding:9px 0;color:#215446;text-underline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.tile:hover{transform:translateY(-5px);box-shadow:0 18px 24px -22px #285643}}
+@media(max-width:740px){main{width:min(510px,calc(100% - 36px));padding-top:19px}.lede{display:block;padding:24px 0 19px}.lede p{margin:10px 0 0}.mast,.bottom{gap:12px}nav{grid-template-columns:1fr;gap:12px}.tile{display:grid;grid-template-columns:minmax(88px,.9fr) minmax(0,1.25fr);gap:10px;padding:9px;align-items:start}.copy{min-height:100%;padding:1px 0 0}.desc{margin-bottom:7px}.go{padding-top:4px}}
+@media(max-width:355px){main{width:calc(100% - 24px)}.tile{grid-template-columns:93px minmax(0,1fr);gap:8px}.desc{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
 </style>
+</head>
+<body>
 <main>
-<header><span>小康看懂卡</span><span>VOL. 01 / 03 CARDS</span></header>
-<h1>抽一张，动手试试。</h1>
-<p>一张卡正反两面。正面动手找答案，翻过来换个场景，再试一次。</p>
-<nav aria-label="选一个系列">
-<a href="contours.html"><span class="art" style="--x:0%" role="img" aria-label="山的两面，哪一坡更陡？"></span><span class="caption">学生教材 · 等高线<b>↗</b></span></a>
-<a href="room-number.html"><span class="art" style="--x:50%" role="img" aria-label="酒店钥匙牌，房号是 13 还是 30？"></span><span class="caption">英语口语学习 · 确认数字<b>↗</b></span></a>
-<a href="ski-stop.html"><span class="art" style="--x:100%" role="img" aria-label="滑雪者在凸坡边，靠边就能停吗？"></span><span class="caption">滑雪教程 · 雪道盲区<b>↗</b></span></a>
+<header class="mast"><span class="brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 6l10-5 10 5-10 5ZM2 11l10 5 10-5M2 16l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>小康看懂卡</span><span class="ed">VOL. 01 · 立体卡架</span></header>
+<section class="lede" aria-labelledby="title"><h1 id="title">抽一张，动手试试。</h1><p>先动手，再看答案。每张卡有两个情境，翻过去，就知道刚才的方法能不能再用一次。</p></section>
+<nav aria-label="三个知识系列">
+<a class="tile" href="contours.html"><span class="crop" aria-hidden="true"><img src="preview.jpg" alt="" style="--shift:0%"></span><div class="copy"><span class="meta">01 · 学生教材</span><h2>哪一坡更陡？</h2><p class="desc">把山从地图上立起来，比较同样高的两段坡。</p><span class="go">打开等高线卡 <span aria-hidden="true">↗</span></span></div></a>
+<a class="tile" href="room-number.html"><span class="crop" aria-hidden="true"><img src="preview.jpg" alt="" style="--shift:-100%"></span><div class="copy"><span class="meta">02 · 英语口语</span><h2>房号是 13 还是 30？</h2><p class="desc">听前台报号码。没听清，试着确认一次。</p><span class="go">打开口语卡 <span aria-hidden="true">↗</span></span></div></a>
+<a class="tile" href="ski-stop.html"><span class="crop" aria-hidden="true"><img src="preview.jpg" alt="" style="--shift:-200%"></span><div class="copy"><span class="meta">03 · 滑雪教程</span><h2>靠边就能停吗？</h2><p class="desc">换到上坡来人的位置，看谁被雪坡挡住了。</p><span class="go">打开雪道盲区卡 <span aria-hidden="true">↗</span></span></div></a>
 </nav>
-<footer>三张卡都能单独打开。英语卡自带音频，无需联网，也不录音。</footer>
+<footer class="bottom"><span>可单独打开，也可连着玩。全程离线，不用登录，英语卡不录音。</span><a href="../index.html">回看原版观察手记 →</a></footer>
 </main>
+</body>
 </html>

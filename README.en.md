@@ -4,11 +4,11 @@
 
 # Interactive Explainers · 小康看懂卡
 
-**Three standalone pop-up explainers.** Open a card, try one action, and see why the result changes.
+**One idea per interactive pop-up card.** Change the view or listen before answering. Then flip the card and try the same idea in a different setting.
 
 [**Three-series collection (HTML source)**](series/index.html) · [**Download repository ZIP**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/archive/refs/heads/main.zip)
 
-Extract the ZIP and open `series/index.html`, or open any card on its own. No setup, account, or connection is needed. GitHub displays HTML source; GitHub Pages is currently off. The cards are in Simplified Chinese, with English phrases in the speaking card.
+Extract the ZIP and open `series/index.html`, or open any card on its own. Use the links at the bottom of any card to return to the collection or open the next card. No setup, account, or connection is needed. GitHub displays HTML source; GitHub Pages is currently off. The cards are in Simplified Chinese, with English phrases in the speaking card.
 
 ## The three cards
 

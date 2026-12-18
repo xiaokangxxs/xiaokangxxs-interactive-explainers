@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <title>靠边就能停吗？ · 小康看懂卡</title>
 <style>
 *{box-sizing:border-box}
@@ -49,6 +50,9 @@ footer span{display:flex;gap:5px;align-items:center;font-size:12px;letter-spacin
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(hover:hover){button:hover:not(:disabled){filter:brightness(.965)}.btn:hover:not(:disabled){transform:translateY(-1px)}}
 
+.card-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:4px 0 0;border-top:1px solid var(--soft)}
+.card-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px;font-size:13px;font-weight:700}
+.card-nav a:focus-visible{outline:3px solid #b56318;outline-offset:2px}
 </style>
 <main>
 <article id="card" aria-label="滑雪教程示例">
@@ -62,6 +66,7 @@ footer span{display:flex;gap:5px;align-items:center;font-size:12px;letter-spacin
 <p id="note" role="status" aria-live="polite"></p>
 <div id="follow"></div>
 <footer><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 6L12 1L22 6L12 11ZM2 11L12 16L22 11M2 16L12 21L22 16" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg> 小康看懂卡</span><div><button class="plain" id="infoButton" aria-controls="info" aria-expanded="false">说明</button><button class="plain" id="reset">重来</button><button class="plain" id="flip">翻到背面 ↗</button></div></footer>
+<nav class="card-nav" aria-label="更多立体卡片"><a href="index.html">← 返回卡架</a><a href="contours.html">下一张 · 学生教材 →</a></nav>
 <div id="info" hidden>仅用于辨认视线盲区，并非真实雪道或滑行教学。除非确有必要，不在狭窄或视线受限处停留。遵守当地雪场标识、教练和巡逻人员指引。<br>依据：<a href="https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf" target="_blank" rel="noopener noreferrer">FIS 行为准则第 6、8 条</a> · <a href="https://www.nsaa.org/nsaa/safety/" target="_blank" rel="noopener noreferrer">NSAA 安全守则</a></div>
 </article>
 <noscript>请用启用 JavaScript 的浏览器打开这张卡片。</noscript>
@@ -84,6 +89,7 @@ function question(title,sub,prompt,choices,correct,answers){
     $('answer'+i).onclick=()=>{
       if(solved)return;
       solved=i===correct;
+      choices.forEach((_,j)=>delete $('answer'+j).dataset.state);
       $('answer'+i).dataset.state=solved?'ok':'miss';
       $('note').textContent=answers[i];
       onAnswer(i);
@@ -91,6 +97,7 @@ function question(title,sub,prompt,choices,correct,answers){
         choices.forEach((s,j)=>$('answer'+j).disabled=true);
         $('follow').innerHTML='<button class="btn primary" id="proceed">'+(back?'再练一次 ↻':'翻过来，换个情境试试 →')+'</button>';
         $('proceed').onclick=() =>turn(!back);
+        $('proceed').focus({preventScroll:true});
       }
     };
   });
