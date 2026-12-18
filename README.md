@@ -8,6 +8,8 @@
 
 [**三系列选卡入口（HTML 源文件）**](series/index.html) · [**下载仓库 ZIP**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/archive/refs/heads/main.zip)
 
+首批新增杠杆、浮力、拼写确认、询问座位、询问取物地点、雪道关闭标识与并道观察。当前为 **教材 3 张 · 口语 4 张 · 滑雪 3 张**；完整目录以[卡架](series/index.html)为准。
+
 下载解压后，双击 `series/index.html`，或单独打开任意一张卡。每张卡底部都能回到卡架或打开下一张。无需安装、账号或联网。GitHub 文件页展示源码，不是在线播放器。当前不使用 GitHub Pages。
 
 ## 三系列 · 立体样卡

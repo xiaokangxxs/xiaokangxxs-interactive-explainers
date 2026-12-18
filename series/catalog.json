@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "contours",
+      "series": "学生教材",
+      "path": "contours.html",
+      "title": "同一座山，哪边更陡？",
+      "goal": "比较平均坡度",
+      "mechanic": "俯视图与地形对照",
+      "next": "room-number.html",
+      "sources": [
+        [
+          "USGS 地形图图例",
+          "https://www.usgs.gov/ngp-standards-and-specifications/us-topo-map-symbol-guide"
+        ]
+      ],
+      "legacy": true
+    },
+    {
+      "id": "room-number",
+      "series": "英语口语学习",
+      "path": "room-number.html",
+      "title": "刚才是 13 还是 30？",
+      "goal": "听清并确认编号",
+      "mechanic": "酒店与车站对话",
+      "next": "ski-stop.html",
+      "sources": [],
+      "legacy": true
+    },
+    {
+      "id": "ski-stop",
+      "series": "滑雪教程",
+      "path": "ski-stop.html",
+      "title": "这个坡顶能停吗？",
+      "goal": "判断停留点是否遮挡或妨碍通行",
+      "mechanic": "切换坡上坡下视点",
+      "next": "contours.html",
+      "sources": [
+        [
+          "FIS 雪道行为准则",
+          "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf"
+        ],
+        [
+          "NSAA 安全守则",
+          "https://www.nsaa.org/nsaa/safety/"
+        ]
+      ],
+      "legacy": true
+    },
+    {
+      "id": "lever-arm",
+      "series": "学生教材",
+      "path": "lever-arm.html",
+      "title": "一样重，为什么还会往一边倒？",
+      "goal": "比较力与力臂的乘积",
+      "mechanic": "移动同一砝码，观察横梁与固定支点",
+      "next": "contours.html",
+      "sources": [
+        [
+          "OpenStax · 力矩",
+          "https://openstax.org/books/university-physics-volume-1/pages/10-6-torque"
+        ]
+      ]
+    },
+    {
+      "id": "floating-block",
+      "series": "学生教材",
+      "path": "floating-block.html",
+      "title": "木块只沉下一截，排开了多少水？",
+      "goal": "理解漂浮时排水量由重量决定",
+      "mechanic": "切换等体积木块，沿同一水面看浸没比例",
+      "next": "contours.html",
+      "sources": [
+        [
+          "OpenStax · 阿基米德原理",
+          "https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle"
+        ]
+      ]
+    },
+    {
+      "id": "spell-it",
+      "series": "英语口语学习",
+      "path": "spell-it.html",
+      "title": "没听清姓氏，怎样请对方拼一遍？",
+      "goal": "用礼貌问句请求拼写，再逐字确认",
+      "mechanic": "从名字牌翻到字母牌，核对易混字母",
+      "next": "room-number.html",
+      "sources": [
+        [
+          "欧洲委员会 CEFR · 请求澄清",
+          "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=89"
+        ]
+      ]
+    },
+    {
+      "id": "seat-taken",
+      "series": "英语口语学习",
+      "path": "seat-taken.html",
+      "title": "椅子上只有一件外套，这位有人吗？",
+      "goal": "询问座位是否有人并区分自由与指定座位",
+      "mechanic": "从空椅视图切到有人占用的线索",
+      "next": "room-number.html",
+      "sources": [
+        [
+          "Cambridge · 如何礼貌询问能否坐下",
+          "https://dictionaryblog.cambridge.org/2015/06/03/may-i-sit-here-asking-for-and-giving-permission/"
+        ]
+      ]
+    },
+    {
+      "id": "pickup-counter",
+      "series": "英语口语学习",
+      "path": "pickup-counter.html",
+      "title": "点完餐了，去哪儿拿？",
+      "goal": "准确追问物品的领取地点",
+      "mechanic": "从付款窗口转到领取窗口，听出问题在问地点",
+      "next": "room-number.html",
+      "sources": [
+        [
+          "欧洲委员会 CEFR · 请求澄清",
+          "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4#page=89"
+        ]
+      ]
+    },
+    {
+      "id": "trail-closure",
+      "series": "滑雪教程",
+      "path": "trail-closure.html",
+      "title": "雪道空着，关闭牌还算数吗？",
+      "goal": "识别并遵守关闭标识和现场指令",
+      "mechanic": "在岔口比较两条路线，拉近看封闭标识",
+      "next": "ski-stop.html",
+      "sources": [
+        [
+          "FIS 雪道行为准则 · 第 8 条",
+          "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "trail-merge",
+      "series": "滑雪教程",
+      "path": "trail-merge.html",
+      "title": "并入主雪道，只看前方够吗？",
+      "goal": "进入雪道前观察上下坡并确认安全",
+      "mechanic": "切换上下坡视点，找出视野之外的来人",
+      "next": "ski-stop.html",
+      "sources": [
+        [
+          "FIS 雪道行为准则 · 第 5 条",
+          "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf"
+        ]
+      ]
+    }
+  ]
+}

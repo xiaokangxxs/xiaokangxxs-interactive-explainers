@@ -7,6 +7,8 @@ from urllib.parse import unquote, urlsplit
 
 sys.dont_write_bytecode=True
 from build import ROOT, page, read
+import build_series
+from collections import Counter
 
 required={
  'series/index.html','series/contours.html','series/room-number.html','series/ski-stop.html','series/preview.jpg','series/README.md',
@@ -21,13 +23,6 @@ required.update('assets/audio/'+a+'.mp3' for a in audios)
 links=re.compile(r'''(?:\]\(|(?:src|href)=["'])([^\s"')]+)''')
 markers=re.compile(r'\b(?:TODO|FIXME|TBD|PLACEHOLDER)\b|%%[a-z_]+%%|libfile_|sandbox:|file:///|/Users/|/workspace/|待补充|待确认',re.I)
 network=re.compile(r'''\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|getUserMedia)\s*\(|(?:href|src)=(?:"|')(?:https?:)?//|@import\b''')
-MANUAL_SOURCES = {
-    'https://www.usgs.gov/ngp-standards-and-specifications/us-topo-map-symbol-guide',
-    'https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf',
-    'https://www.nsaa.org/nsaa/safety/',
-}
-SERIES = ('contours.html','room-number.html','ski-stop.html')
-
 class SeriesLinks(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -42,26 +37,50 @@ class SeriesLinks(HTMLParser):
                     self.resources.append(v)
 
 def verify_series():
-    for i, name in enumerate(('index.html', *SERIES)):
-        p = ROOT / 'series' / name
-        data = p.read_text(encoding='utf-8')
-        parser = SeriesLinks()
+    cards=build_series.catalog()
+    names=[c['path'] for c in cards]
+    ids=[c['id'] for c in cards]
+    assert len(set(ids))==len(ids) and len(set(names))==len(names), 'Duplicate ID/path'
+    assert set(c['series'] for c in cards)==set(build_series.GROUPS), 'Invalid series'
+    assert not any(n>100 for n in Counter(c['series'] for c in cards).values()), 'Series limit exceeded'
+    assert all(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',c['id']) and c['path']==c['id']+'.html' for c in cards), 'Invalid slug'
+    disk={p.name for p in (ROOT/'series').rglob('*.html')}
+    assert disk==set(names)|{'index.html'},'Orphan or missing series HTML'
+    specs={p.stem for p in (ROOT/'series/cards').glob('*.json')}
+    assert specs=={c['id'] for c in cards if not c.get('legacy')}, 'Orphan or missing lesson spec'
+    for card in cards:
+        assert all(card.get(k) for k in ('goal','mechanic','title')), 'Missing editorial metadata'
+        assert card['next'] in names and card['next']!=card['path'],'Bad next path'
+        assert all(urlsplit(url).scheme=='https' and urlsplit(url).netloc for _,url in card['sources']), 'Invalid learning source'
+        if not card.get('legacy'):
+            import base64,json
+            faces=json.loads(read('series/cards/'+card['id']+'.json'))['faces']
+            assert len(faces)==2 and faces[0]['ask']!=faces[1]['ask'],'Missing transfer'
+            for face in faces:
+                assert 0<=face['answer']<len(face['options']) and len(face['controls'])>=2
+                if card['series']=='英语口语学习':
+                    mp3=base64.b64decode(face['audio'],validate=True)
+                    assert face['spoken'] and 3000<len(mp3)<40000 and (mp3[:3]==b'ID3' or mp3[0]==255)
+    for name,card in [('index.html',None),*((c['path'],c) for c in cards)]:
+        p=ROOT/'series'/name
+        data=p.read_text(encoding='utf8')
+        parser=SeriesLinks()
         parser.feed(data)
-        assert all(not urlsplit(src).netloc and not urlsplit(src).scheme for src in parser.resources)
-        assert set(parser.resources) == ({'preview.jpg'} if i == 0 else set())
-        for href in parser.links:
-            u = urlsplit(href)
-            if u.scheme or u.netloc:
-                assert href in MANUAL_SOURCES, f'Unexpected source link: {name}: {href}'
-                continue
-            target = (p.parent / unquote(u.path)).resolve() if u.path else p
-            assert ROOT in target.parents and target.is_file(), f'Broken card link: {name}: {href}'
-        local = {h for h in parser.links if not urlsplit(h).scheme}
-        expected = set(SERIES) | {'../index.html'} if i == 0 else {'index.html', SERIES[i % len(SERIES)]}
-        assert local == expected, f'Unexpected card navigation: {name}: {local}'
-        assert not re.search(r'''url\(\s*["']?(?:https?:)?//''',data,re.I)
-        assert "default-src 'none';" in data, f'Missing offline policy: {name}'
-    print('Three-series checks passed: local resources and navigation, explicit source links only.')
+        assert not parser.resources, f'Unexpected automatic resource: {name}: {parser.resources}'
+        assert not re.search(r"""url\(\s*["']?(?:https?:)?//|@import\b|\bsrcset\s*=|<meta[^>]+refresh""", data, re.I), f'Unexpected dependency: {name}'
+        assert "default-src 'none';" in data and "base-uri 'none';" in data, f'Missing offline policy: {name}'
+        expected=set(names)|{'../index.html'} if card is None else {'index.html',card['next']}
+        actual=[h for h in parser.links if not (urlsplit(h).scheme or urlsplit(h).netloc)]
+        assert len(actual)==len(expected) and set(actual)==expected, f'Unexpected card navigation: {name}: {actual}'
+        declared={url for _,url in card['sources']} if card else set()
+        assert {h for h in parser.links if h not in actual}==declared,f'Unexpected source anchor: {name}'
+        # The allowlist is applied only to actual manual anchor attributes; network use in JS/CSS still fails.
+        scanned=re.sub(r'(<a\b[^>]*?\bhref=)(["\'])([^"\']+)\2',lambda m:m[1]+m[2]+'#source'+m[2] if m[3] in declared else m[0],data,flags=re.I)
+        assert not network.search(scanned), f'Unexpected network code: {name}'
+        if not card or not card.get('legacy'):
+            result=build_series.shelf(cards) if card is None else build_series.page(card)
+            assert data==result, f'Stale series build: {name}'
+    print('Cards verified:', dict(Counter(c['series'] for c in cards)))
 
 def anchor_ids(text):
     return {re.sub(r'[^\w -]','',x.lower()).replace(' ','-') for x in re.findall(r'^#{1,6} +(.+?)\s*$',text,re.M)}
@@ -77,12 +96,8 @@ def verify():
         if suffix in {'.html','.css','.js','.cjs','.md','.json','.svg','.yml','.yaml'}:
             data=p.read_text(encoding='utf-8')
             if str(name)!='src/page.html':assert not markers.search(data),f'Unresolved marker or private path: {name}'
-            if suffix in {'.html','.css','.svg','.js'}:
-                scanned = data
-                if name.parts[0]=='series' and suffix=='.html':
-                    for url in MANUAL_SOURCES:
-                        scanned = scanned.replace('href="'+url+'"','href="#manual-source"')
-                assert not network.search(scanned),f'Unexpected dependency: {name}'
+            if suffix in {'.html','.css','.svg','.js'} and not (name.parts[0]=='series' and suffix=='.html'):
+                assert not network.search(data),f'Unexpected dependency: {name}'
             if suffix=='.md':
                 for raw in links.findall(data):
                     u=urlsplit(raw)
@@ -107,7 +122,7 @@ def verify():
             assert p.stem in audios and 2000<len(b)<50_000,f'Unexpected audio track: {name}'
             assert b[:3]==b'ID3' or b[0]==255,f'Bad MP3: {name}'
         else:
-            assert suffix=='.py' or p.name in {'.gitignore','VERSION','LICENSE'},f'Unexpected file {name}'
+            assert suffix=='.py' or str(name) in {'scripts/series-shell.txt','scripts/series-motion.txt'} or p.name in {'.gitignore','VERSION','LICENSE'},f'Unexpected file {name}'
     verify_series()
     html=read('index.html')
     assert html==page(),'index.html is stale; run scripts/build.py'
