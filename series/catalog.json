@@ -55,7 +55,7 @@
       "title": "一样重，为什么还会往一边倒？",
       "goal": "比较力与力臂的乘积",
       "mechanic": "移动同一砝码，观察横梁与固定支点",
-      "next": "contours.html",
+      "next": "floating-block.html",
       "sources": [
         [
           "OpenStax · 力矩",
@@ -70,7 +70,7 @@
       "title": "木块只沉下一截，排开了多少水？",
       "goal": "理解漂浮时排水量由重量决定",
       "mechanic": "切换等体积木块，沿同一水面看浸没比例",
-      "next": "contours.html",
+      "next": "branch-lights.html",
       "sources": [
         [
           "OpenStax · 阿基米德原理",
@@ -85,7 +85,7 @@
       "title": "没听清姓氏，怎样请对方拼一遍？",
       "goal": "用礼貌问句请求拼写，再逐字确认",
       "mechanic": "从名字牌翻到字母牌，核对易混字母",
-      "next": "room-number.html",
+      "next": "seat-taken.html",
       "sources": [
         [
           "欧洲委员会 CEFR · 请求澄清",
@@ -100,7 +100,7 @@
       "title": "椅子上只有一件外套，这位有人吗？",
       "goal": "询问座位是否有人并区分自由与指定座位",
       "mechanic": "从空椅视图切到有人占用的线索",
-      "next": "room-number.html",
+      "next": "pickup-counter.html",
       "sources": [
         [
           "Cambridge · 如何礼貌询问能否坐下",
@@ -115,7 +115,7 @@
       "title": "点完餐了，去哪儿拿？",
       "goal": "准确追问物品的领取地点",
       "mechanic": "从付款窗口转到领取窗口，听出问题在问地点",
-      "next": "room-number.html",
+      "next": "transit-destination.html",
       "sources": [
         [
           "欧洲委员会 CEFR · 请求澄清",
@@ -130,7 +130,7 @@
       "title": "雪道空着，关闭牌还算数吗？",
       "goal": "识别并遵守关闭标识和现场指令",
       "mechanic": "在岔口比较两条路线，拉近看封闭标识",
-      "next": "ski-stop.html",
+      "next": "trail-merge.html",
       "sources": [
         [
           "FIS 雪道行为准则 · 第 8 条",
@@ -145,10 +145,123 @@
       "title": "并入主雪道，只看前方够吗？",
       "goal": "进入雪道前观察上下坡并确认安全",
       "mechanic": "切换上下坡视点，找出视野之外的来人",
-      "next": "ski-stop.html",
+      "next": "busy-run-judgment.html",
       "sources": [
         [
           "FIS 雪道行为准则 · 第 5 条",
+          "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "branch-lights",
+      "series": "学生教材",
+      "path": "branch-lights.html",
+      "title": "关一盏灯，另一盏会灭吗？",
+      "goal": "根据通路判断串联和并联的区别",
+      "mechanic": "拨 A 的开关，看另一盏灯有没有自己的回路",
+      "next": "mirror-angle.html",
+      "sources": [
+        [
+          "OpenStax · 串联和并联",
+          "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
+        ]
+      ]
+    },
+    {
+      "id": "mirror-angle",
+      "series": "学生教材",
+      "path": "mirror-angle.html",
+      "title": "镜子里，光从哪边走？",
+      "goal": "从法线而不是镜面量入射与反射角",
+      "mechanic": "切换入射线，观察两条光路在法线两侧成对变化",
+      "next": "pendulum-beat.html",
+      "sources": [
+        [
+          "OpenStax · 反射定律",
+          "https://openstax.org/books/physics/pages/16-1-reflection"
+        ]
+      ]
+    },
+    {
+      "id": "pendulum-beat",
+      "series": "学生教材",
+      "path": "pendulum-beat.html",
+      "title": "摆球重一倍，会摆得更快？",
+      "goal": "区分摆长与质量在小角度近似下对周期的作用",
+      "mechanic": "分别换摆球和摆长，比较来回一趟的用时",
+      "next": "lever-arm.html",
+      "sources": [
+        [
+          "OpenStax · 单摆",
+          "https://openstax.org/books/college-physics-2e/pages/16-4-the-simple-pendulum"
+        ]
+      ]
+    },
+    {
+      "id": "transit-destination",
+      "series": "英语口语学习",
+      "path": "transit-destination.html",
+      "title": "这辆车到火车站吗？",
+      "goal": "确认当前交通工具是否到指定地点",
+      "mechanic": "比较站台前两块线路牌，练习确认去向和方向",
+      "next": "speak-slower.html",
+      "sources": [
+        [
+          "Cambridge Dictionary · go",
+          "https://dictionary.cambridge.org/dictionary/english/go"
+        ],
+        [
+          "British Council · 确认听懂",
+          "https://learnenglish.britishcouncil.org/free-resources/speaking/a1/checking-understanding"
+        ]
+      ]
+    },
+    {
+      "id": "speak-slower",
+      "series": "英语口语学习",
+      "path": "speak-slower.html",
+      "title": "没听清，别只说 What",
+      "goal": "按听不清的原因选择放慢语速或只重复关键字",
+      "mechanic": "对比连续语段和松开的语段，按场景换一句澄清",
+      "next": "spell-it.html",
+      "sources": [
+        [
+          "Cambridge Dictionary · can/could 请求",
+          "https://dictionary.cambridge.org/grammar/british-grammar/can-could"
+        ],
+        [
+          "British Council · 确认听懂",
+          "https://learnenglish.britishcouncil.org/free-resources/speaking/a1/checking-understanding"
+        ]
+      ]
+    },
+    {
+      "id": "busy-run-judgment",
+      "series": "滑雪教程",
+      "path": "busy-run-judgment.html",
+      "title": "熟悉的雪道挤了，还能照滑吗？",
+      "goal": "识别客流、视距变化对可控速度的影响",
+      "mechanic": "对比同一雪道的疏密，再判断低能见度情境",
+      "next": "overtake-room.html",
+      "sources": [
+        [
+          "FIS · 雪道行为准则第 2 条",
+          "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "overtake-room",
+      "series": "滑雪教程",
+      "path": "overtake-room.html",
+      "title": "能从旁边过去，就算留够了吗？",
+      "goal": "理解超越时要给前方滑行者留出动作空间",
+      "mechanic": "把两条行进线拉近或拉开，看是否侵入前车可能的转向范围",
+      "next": "trail-closure.html",
+      "sources": [
+        [
+          "FIS · 雪道行为准则第 3–4 条",
           "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf"
         ]
       ]

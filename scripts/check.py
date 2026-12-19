@@ -48,11 +48,13 @@ def verify_series():
     assert disk==set(names)|{'index.html'},'Orphan or missing series HTML'
     specs={p.stem for p in (ROOT/'series/cards').glob('*.json')}
     assert specs=={c['id'] for c in cards if not c.get('legacy')}, 'Orphan or missing lesson spec'
+    routes=build_series.expected_next(cards)
     for card in cards:
         assert all(card.get(k) for k in ('goal','mechanic','title')), 'Missing editorial metadata'
         assert card['next'] in names and card['next']!=card['path'],'Bad next path'
         assert all(urlsplit(url).scheme=='https' and urlsplit(url).netloc for _,url in card['sources']), 'Invalid learning source'
         if not card.get('legacy'):
+            assert card['next']==routes[card['id']], 'Invalid same-series route'
             import base64,json
             faces=json.loads(read('series/cards/'+card['id']+'.json'))['faces']
             assert len(faces)==2 and faces[0]['ask']!=faces[1]['ask'],'Missing transfer'
@@ -69,7 +71,7 @@ def verify_series():
         assert not parser.resources, f'Unexpected automatic resource: {name}: {parser.resources}'
         assert not re.search(r"""url\(\s*["']?(?:https?:)?//|@import\b|\bsrcset\s*=|<meta[^>]+refresh""", data, re.I), f'Unexpected dependency: {name}'
         assert "default-src 'none';" in data and "base-uri 'none';" in data, f'Missing offline policy: {name}'
-        expected=set(names)|{'../index.html'} if card is None else {'index.html',card['next']}
+        expected=set(names)|{'../index.html','#g1','#g2','#g3'} if card is None else {'index.html',card['next']}
         actual=[h for h in parser.links if not (urlsplit(h).scheme or urlsplit(h).netloc)]
         assert len(actual)==len(expected) and set(actual)==expected, f'Unexpected card navigation: {name}: {actual}'
         declared={url for _,url in card['sources']} if card else set()

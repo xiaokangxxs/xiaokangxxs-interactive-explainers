@@ -8,7 +8,7 @@
 
 [**Three-series collection (HTML source)**](series/index.html) · [**Download repository ZIP**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/archive/refs/heads/main.zip)
 
-The first expansion includes levers, buoyancy, spelling, seating, pickup locations, trail closures and merging. The collection now contains **3 textbook, 4 speaking and 3 skiing cards**.
+The first expansion includes levers, buoyancy, spelling, seating, pickup locations, trail closures and merging. The collection now contains **6 textbook, 6 speaking and 5 skiing cards**.
 
 Extract the ZIP and open `series/index.html`, or open any card on its own. Use the links at the bottom of any card to return to the collection or open the next card. No setup, account, or connection is needed. GitHub displays HTML source; GitHub Pages is currently off. The cards are in Simplified Chinese, with English phrases in the speaking card.
 
