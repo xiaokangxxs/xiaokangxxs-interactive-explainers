@@ -190,7 +190,7 @@
       "title": "摆球重一倍，会摆得更快？",
       "goal": "区分摆长与质量在小角度近似下对周期的作用",
       "mechanic": "分别换摆球和摆长，比较来回一趟的用时",
-      "next": "lever-arm.html",
+      "next": "tile-border.html",
       "sources": [
         [
           "OpenStax · 单摆",
@@ -224,7 +224,7 @@
       "title": "没听清，别只说 What",
       "goal": "按听不清的原因选择放慢语速或只重复关键字",
       "mechanic": "对比连续语段和松开的语段，按场景换一句澄清",
-      "next": "spell-it.html",
+      "next": "ask-receipt.html",
       "sources": [
         [
           "Cambridge Dictionary · can/could 请求",
@@ -258,13 +258,118 @@
       "title": "能从旁边过去，就算留够了吗？",
       "goal": "理解超越时要给前方滑行者留出动作空间",
       "mechanic": "把两条行进线拉近或拉开，看是否侵入前车可能的转向范围",
-      "next": "trail-closure.html",
+      "next": "walk-side.html",
       "sources": [
         [
           "FIS · 雪道行为准则第 3–4 条",
           "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf"
         ]
       ]
+    },
+    {
+      "id": "tile-border",
+      "series": "学生教材",
+      "path": "tile-border.html",
+      "title": "同样十二块砖，哪种拼法更费边条？",
+      "goal": "区分覆盖面积与边界长度",
+      "mechanic": "把方砖重排，数外圈单位边",
+      "sources": [
+        [
+          "Illustrative Mathematics · 同面积矩形",
+          "https://cms-assets.illustrativemathematics.org/h9ajs44azmw9zbyxcquhtbcum4ne"
+        ]
+      ],
+      "next": "map-scale.html"
+    },
+    {
+      "id": "map-scale",
+      "series": "学生教材",
+      "path": "map-scale.html",
+      "title": "两张地图上同样长，实际一样远吗？",
+      "goal": "用比例尺把图上直线长度换算成实地距离",
+      "mechanic": "把同一把图上尺放进两个比例尺情境",
+      "sources": [
+        [
+          "USGS · Map scales",
+          "https://pubs.usgs.gov/gip/usgsmaps/usgsmaps.html"
+        ]
+      ],
+      "next": "lever-arm.html"
+    },
+    {
+      "id": "ask-receipt",
+      "series": "英语口语学习",
+      "path": "ask-receipt.html",
+      "title": "付完款，想留张小票怎么说？",
+      "goal": "区别付款前的账单与付款后的收据",
+      "mechanic": "切换结账台状态，再选纸质或电子凭证",
+      "sources": [
+        [
+          "Cambridge Dictionary · receipt",
+          "https://dictionary.cambridge.org/dictionary/english/receipt"
+        ]
+      ],
+      "next": "payment-method.html"
+    },
+    {
+      "id": "payment-method",
+      "series": "英语口语学习",
+      "path": "payment-method.html",
+      "title": "柜台只收现金，怎么问清楚？",
+      "goal": "确认商家接受的付款方式",
+      "mechanic": "翻看收银牌，再把询问对象换成现金",
+      "sources": [
+        [
+          "Cambridge Dictionary · pay in cash",
+          "https://dictionary.cambridge.org/dictionary/english/pay-in-cash"
+        ]
+      ],
+      "next": "spell-it.html"
+    },
+    {
+      "id": "walk-side",
+      "series": "滑雪教程",
+      "path": "walk-side.html",
+      "title": "脱下雪板步行，走雪道哪里？",
+      "goal": "辨别步行上下坡的边缘通道",
+      "mechanic": "切换脚印路线，比较占用的滑行空间",
+      "sources": [
+        [
+          "FIS · 雪道行为准则第 7、8 条",
+          "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf"
+        ]
+      ],
+      "next": "witness-role.html"
+    },
+    {
+      "id": "witness-role",
+      "series": "滑雪教程",
+      "path": "witness-role.html",
+      "title": "不是当事人，目击后就能走吗？",
+      "goal": "识别事故目击者的身份交换义务",
+      "mechanic": "切换目击者和当事人，辨认谁需要说明身份",
+      "sources": [
+        [
+          "FIS · 雪道行为准则第 10 条",
+          "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf"
+        ]
+      ],
+      "next": "patrol-location.html"
+    },
+    {
+      "id": "patrol-location",
+      "series": "滑雪教程",
+      "path": "patrol-location.html",
+      "title": "告诉巡逻员：我在哪一段雪道？",
+      "goal": "根据现场标记说明位置，不猜未见的信息",
+      "mechanic": "查看远景再放大路牌，在第二处区分已知和未知",
+      "sources": [
+        [
+          "Tignes 雪场 · 报告事故位置",
+          "https://en.tignes.net/skiing/safety/rescue"
+        ]
+      ],
+      "next": "trail-closure.html"
     }
   ]
 }

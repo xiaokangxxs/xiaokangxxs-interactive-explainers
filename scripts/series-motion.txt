@@ -25,14 +25,43 @@ function trail(f,merge){
  const label=f.labels[state],h=merge?(face===0?state===1:state===1):state===1;
  return [svg(base('#91b9b5','#eef5ec')+`<path d="M57 130l79-52 92-46 95 14-32 59-76 43z" fill="#f9fffd" stroke="#a8c6c1"/><path d="M84 135l79-44 35-24 36-23m-86 68l92-15 54-42" fill="none" stroke="#5b9291" stroke-width="7" stroke-linecap="round" opacity=".6"/><path d="M155 154q-10-17 0-35" fill="none" stroke="#2d6866" stroke-width="2" stroke-dasharray="3 3"/><circle cx="154" cy="154" r="6" fill="#244a49"/>${merge?(h?'<path d="M234 65l-18 9m8-16l-18 9" stroke="#a65335" stroke-width="2"/><circle cx="236" cy="61" r="5" fill="#a65335"/><circle cx="236" cy="61" r="13" fill="none" stroke="#a65335" opacity=".45"/>':'<path d="M197 109l26 9-31 6z" fill="#58878b"/>'):`<path d="M211 95v22m40-26v22" stroke="#28504c" stroke-width="4"/><path d="M205 74l53-8v24l-53 10z" fill="${h?'#973f2b':'#437d71'}"/>${h&&face===0?'<text x="232" y="87" text-anchor="middle" style="fill:white">关闭</text>':h?'<path d="M205 75l53-7v16l-53 10z" fill="#f8fbf5" opacity=".87"/>':''}`}`),label];}
 function circuit(f){
- const branching=f.kind==='parallel',closed=state===0;
- const line=(d,color='#2e8580')=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
- const lamp=(x,y,on,name)=>`<circle cx="${x}" cy="${y}" r="16" fill="${on?'#ffd067':'#83979b'}" stroke="#263d44" stroke-width="2"/><path d="M${x-6} ${y-6}l12 12m0-12l-12 12" stroke="#43535a" stroke-width="2"/><text x="${x}" y="${y+32}" text-anchor="middle">${name}</text>`;
- const sw=(x,y)=>`<circle cx="${x-13}" cy="${y}" r="4" fill="#1d514d"/><circle cx="${x+13}" cy="${y}" r="4" fill="#1d514d"/><path d="M${x-13} ${y}l26 ${closed?0:-14}" stroke="#b27137" stroke-width="4"/>`;
- let path=branching?line('M75 104V52H129M155 52H326V138H75V104M75 105H326','#42877d'):line('M75 104V62H129M155 62H326V139H75V104',closed?'#42877d':'#829794');
- const battery='<rect x="64" y="91" width="22" height="30" rx="2" fill="#3f615c"/><path d="M70 97h10m-5-5v10m-5 12h10" stroke="#fff3d5" stroke-width="2"/>';
- return [svg(base('#93b0ab')+path+battery+sw(142,branching?52:62)+lamp(235,branching?52:62,closed,'A')+lamp(branching?235:326,branching?105:103,closed||branching,'B')),`A 灯${closed?'亮':'灭'} · B 灯${closed||branching?'亮':'灭'}`];
-}
+ const parallel=f.kind==='parallel',closed=state===0,wire=d=>'<path d="'+d+'" fill="none" stroke="#368279" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+ const node=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#204e48"/>';
+ const lamp=(x,y,on,name)=>'<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+(on?'#ffcf66':'#a6b2ad')+'" stroke="#29463d" stroke-width="2"/>'+wire('M'+(x-7)+' '+(y-7)+'l14 14m0-14l-14 14')+label(x+23,y-13,name);
+ const sw=wire('M130 50l28 '+(closed?0:-19))+node(130,50)+node(158,50);
+ const left=wire('M181 148H68V50H130'),right=wire('M158 50H211M239 50H321V'+(parallel?'148':'84'))+wire(parallel?'M321 148H192':'M321 112V148H192');
+ const cell=wire('M181 133v30m11-24v18')+label(179,123,'+');
+ const side=parallel?wire('M68 99H211M239 99H321')+node(68,99)+node(321,99):'';
+ return [svg(base('#93b0ab')+left+right+side+sw+cell+lamp(225,50,closed,'A')+lamp(parallel?225:321,parallel?99:98,closed||parallel,'B')), 'A 灯'+(closed?'亮':'灭')+' · B 灯'+(closed||parallel?'亮':'灭')];}
+const label=(x,y,s,size=14,fill='#234e44')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+fill+';font-weight:700;font-size:'+size+'px">'+s+'</text>';
+const path20=(d,fill,stroke='none',w=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const rect20=(x,y,w,h,fill,rad=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rad+'" fill="'+fill+'"/>';
+const dot20=(x,y,r,color)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>';
+function tiles(f){const [h,w]=[[[3,4],[2,6]],[[2,8],[4,4]]][face][state],u=24,x=200-w*u/2,y=90-h*u/2;
+ let a=path20('M'+x+' '+(y+h*u)+'h'+(w*u)+'l5 6h-'+(w*u)+'z','#467468');
+ for(let i=0;i<h;i++)for(let j=0;j<w;j++)a+=rect20(x+j*u+1,y+i*u+1,u-2,u-2,(i+j)%2?'#a6c6a8':'#c3d6a6');
+ a+=path20('M'+x+' '+y+'h'+w*u+'v'+h*u+'h-'+w*u+'z','none','#b45834',3)+label(200,165,'每个小方格的边长 = 1 '+(face?'米':'厘米'));
+ return [svg(base('#a8bab1')+a),f.labels[state]]}
+function mapZoom(f){const n=face&&state?3:2,x=85,end=x+n*62,unit=face?500:state?200:100;
+ let a=rect20(40,19,320,132,'#eee8cb',8)+path20('M45 105Q127 5 191 64T356 32','none','#b2c6a0',13)+path20('M40 125Q100 143 161 95T360 108','none','#8abbb4',6);
+ a+=path20('M'+x+' 91H'+end,'none','#385f58',4)+dot20(x,91,6,'#9b442d')+dot20(end,91,6,'#9b442d')+label(x,73,'起点')+label(end,73,'终点')+path20('M'+x+' 120H'+end,'none','#886444',2);
+ for(let i=0;i<=n;i++)a+=path20('M'+(x+i*62)+' 115v10','none','#886444',2);
+ a+=label(200,165,'图上 1 格 ＝ 实地 '+unit+' 米',15);
+ return [svg(a),f.labels[state]]}
+function cashier(f){const receipt=f.scene==='receipt',txt=receipt?(face?(state?'EMAIL':'PRINT'):(state?'RECEIPT':'BILL')):(face?(state?'CASH ACCEPTED':'CARD ONLY'):(state?'CARDS ACCEPTED':'CASH ONLY'));
+ let a=base('#9da79a','#eee4c9')+path20('M105 127l15-80h153l23 80z','#626c61')+rect20(120,44,149,73,'#2f554f',6)+label(194,74,receipt?'COUNTER':'PAYMENT',12,'#cbd8bc')+label(194,99,txt,15,'#fff2c9');
+ if(receipt){if(face&&state)a+=rect20(215,120,65,40,'#e0b27d',3)+path20('M216 122l31 22 32-22','none','#72593d',2);
+ else a+=path20('M134 114h53l-4 46-6-2-6 2-6-2-6 2-6-2-6 2-6-2-10 2z','#fff8dc','#c8ba95')+path20('M142 125h36m-37 8h27m-28 8h34','none','#928970',2);}
+ else if((face&&!state)||(!face&&state))a+=rect20(209,124,68,36,'#ba7d60',5)+rect20(216,132,18,7,'#e4bc77',2);
+ else a+=rect20(217,125,63,32,'#92ad85',3)+dot20(248,141,7,'#60815e');
+ return [svg(a),f.labels[state]]}
+function skiDay(f){let a=base('#8aa9a3','#d8e7df')+path20('M44 134L133 43l111-20 102 34-69 76-161 21z','#f8fbef','#b6cbc2',2);
+ const dot=(x,y,c)=>dot20(x,y,6,c)+path20('M'+x+' '+(y+6)+'l-3 13','none',c,4);
+ if(f.scene==='walkSide'){a+=path20('M105 137l105-98m-62 102 99-104','none','#a0c5c2',4);const edge=face?!state:state;for(let i=0;i<9;i++){const x=(edge?57:136)+i*10,y=132-i*10;a+=rect20(x+(i%2)*5,y,5,9,'#655542',2);}
+ const x=edge?104:185;a+=label(x+25,70,face?'步行下坡 ↙':'步行上坡 ↗',14)}
+ else if(f.scene==='witnessRole'){a+=dot(141,97,'#a34c35')+dot(220,95,'#32776d')+dot(273,68,'#775c4c');const xx=state?220:141;a+='<circle cx="'+xx+'" cy="104" r="22" fill="none" stroke="#bd7839" stroke-width="3"/>'+label(141,147,face?'当事人甲':'目击者')+label(221,147,face?'当事人乙':'当事人')+label(282,49,'巡逻员')}
+ else {a+=path20('M90 135l140-94m-45 30 112 22','none','#82ada8',6);const x=state?85:183,y=state?43:56,w=state?232:78,h=state?60:33;a+=rect20(x+w/2-2,y+h,5,26,'#796754')+rect20(x,y,w,h,'#45695a',4)+label(x+w/2,y+h/2+5,face?(state?'杉木道 × 溪道':'杉木道'):(state?'松林道 · 07':'松林道'),state?20:12,'#fff8da');if(face&&!state)a+=rect20(x+49,y+18,23,8,'#dce7dd',3);}
+ return [svg(a),f.labels[state]]}
 function reflect(f){
  const deg=f.values[state],oY=117,dx=90*Math.tan(deg*Math.PI/180),x=200;
  const color='#a6652b';
@@ -57,7 +86,7 @@ function skiSpace(f){
  const action=pass?(state?'M164 137Q172 107 164 72':'M164 137Q188 106 210 74'):(busy||fog?'M164 137L174 119':'M164 137Q193 114 220 61');
  return [svg(base('#8eb0bb')+`<path d="M55 123l73-89 151 8 59 81-140 43z" fill="#f7fbf9" stroke="#b4cbd0"/><path d="M107 133l68-81m99 93-36-85" fill="none" stroke="#90acb1" stroke-width="2" stroke-dasharray="5 4"/>${people}${fog?'<path d="M82 94l46-60 151 8 36 51z" fill="#9fb7be" opacity=".72"/><path d="M83 94h230" stroke="#627c86" stroke-width="2" stroke-dasharray="4 4"/>':''}<path d="${action}" fill="none" stroke="${pass&&!state?'#935038':'#347d77'}" stroke-width="4"/>${pass?'<ellipse cx="209" cy="83" rx="29" ry="17" fill="none" stroke="#b77d54" stroke-dasharray="4 4"/>':''}<circle cx="164" cy="137" r="6" fill="#347d77"/>`),f.labels[state]];
 }
-const drawing={circuit,reflect,pendulum,bus,pace,skiSpace,lever,water,letters,seat:sceneSeat,counter,trail:f=>trail(f,false),merge:f=>trail(f,true)};
+const drawing={tiles,mapZoom,receipt:cashier,payment:cashier,walkSide:skiDay,witnessRole:skiDay,patrolLocation:skiDay,circuit,reflect,pendulum,bus,pace,skiSpace,lever,water,letters,seat:sceneSeat,counter,trail:f=>trail(f,false),merge:f=>trail(f,true)};
 function update(){
  const f=faces[face],[markup,caption]=drawing[f.scene](f);
  $('art').innerHTML=markup;$('art').setAttribute('aria-label',caption);$('state').textContent=caption;
