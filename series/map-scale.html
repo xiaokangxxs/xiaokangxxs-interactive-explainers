@@ -6,9 +6,9 @@
 <main class="sheet"><div class="art" id="art" role="img" aria-label=""></div><p class="state" id="state" aria-live="polite"></p><div class="choice" id="choice" aria-label="改变场景"></div>
 <p class="question" id="question"></p><div class="answers" id="answers"></div><p class="response" id="response" role="status"></p>
 <div class="tagbar"><small class="phase" id="phase"></small><div class="tools"><button id="hear" hidden>听示范句</button><button id="flip">翻面换个情境 ↻</button><button id="reset">重来</button></div></div><details id="transcript" hidden><summary>看台词</summary><p id="spoken" lang="en"></p></details><p id="audio-status" role="status"></p></main>
-<footer><small>离线练习 · 不登录、不记录</small><a href="lever-arm.html">下一张 →</a></footer><div class="sources"><a href="https://pubs.usgs.gov/gip/usgsmaps/usgsmaps.html" target="_blank" rel="noopener noreferrer">USGS · Map scales</a></div>
+<footer><small>离线练习 · 不登录、不记录</small><a href="same-whole.html">下一张 →</a></footer><div class="sources"><a href="https://pubs.usgs.gov/gip/usgsmaps/usgsmaps.html" target="_blank" rel="noopener noreferrer">USGS · Map scales</a></div>
 <audio id="audio" preload="none"></audio>
-<script type="application/json" id="content">{"faces": [{"intro": "图上两站相距 2 格，每格代表纸图上的 1 厘米，不是屏幕的实际厘米。换一张底图。", "controls": ["1 : 10 000", "1 : 20 000"], "ask": "同样的两格，第二张图上两站的实地直线距离是多少？", "options": ["100 米", "200 米", "400 米"], "answer": 2, "feedback": "2 厘米 × 20 000 = 40 000 厘米，即 400 米。这里只算直线，不是步行里程。", "labels": ["2 格 · 每格 100 米", "2 格 · 每格 200 米"], "scene": "mapZoom"}, {"intro": "另一张纸图固定为 1 : 50 000。把终点从两格移到三格，每格仍是图上 1 厘米。", "controls": ["两格", "三格"], "ask": "三格对应的实地直线距离是？", "options": ["1.5 千米", "150 米", "15 千米"], "answer": 0, "feedback": "每格 500 米，三格是 1500 米。换单位时别把厘米直接当成米。", "labels": ["2 格 · 1 千米", "3 格 · 1.5 千米"], "scene": "mapZoom"}]}</script>
+<script type="application/json" id="content">{"faces": [{"intro": "图上两站相距 2 格。每格是纸图上的 1 厘米，不是屏幕上的实际厘米。点 1 : 20 000 换到第二张图，看看每格代表多远。", "controls": ["1 : 10 000", "1 : 20 000"], "ask": "切到 1 : 20 000 后，同样两格，实地直线距离是多少？", "options": ["100 米", "200 米", "400 米"], "answer": 2, "feedback": "2 厘米 × 20 000 = 40 000 厘米，即 400 米。这里只算直线，不是步行里程。", "labels": ["2 格 · 每格 100 米", "2 格 · 每格 200 米"], "scene": "mapZoom"}, {"intro": "另一张纸图固定为 1 : 50 000。把终点从两格移到三格，每格仍是图上 1 厘米。", "controls": ["两格", "三格"], "ask": "三格对应的实地直线距离是？", "options": ["1.5 千米", "150 米", "15 千米"], "answer": 0, "feedback": "每格 500 米，三格是 1500 米。换单位时别把厘米直接当成米。", "labels": ["2 格 · 每格 500 米", "3 格 · 每格 500 米"], "scene": "mapZoom"}]}</script>
 <script>
 // Local, deterministic models. All variable content is serialized at build time.
 const faces=JSON.parse(document.querySelector('#content').textContent).faces;
@@ -100,7 +100,7 @@ function skiSpace(f){
 }
 const drawing={tiles,mapZoom,receipt:cashier,payment:cashier,walkSide:skiDay,witnessRole:skiDay,patrolLocation:skiDay,circuit,reflect,pendulum,bus,pace,skiSpace,lever,water,letters,seat:sceneSeat,counter,trail:f=>trail(f,false),merge:f=>trail(f,true)};
 function update(){
- const f=faces[face],[markup,caption]=drawing[f.scene](f);
+ const f=faces[face],[markup,caption]=f.scene==='panels'?[svg(f.panels[state]),f.labels[state]]:drawing[f.scene](f);
  $('art').innerHTML=markup;$('art').setAttribute('aria-label',caption);$('state').textContent=caption;
  for(const [i,b] of [...$('choice').children].entries())b.setAttribute('aria-pressed',String(i===state));
 }

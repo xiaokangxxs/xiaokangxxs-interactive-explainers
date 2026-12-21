@@ -3,6 +3,7 @@ import html
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
+from series_diagrams import PANELS
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = ('学生教材', '英语口语学习', '滑雪教程')
@@ -34,6 +35,10 @@ def shelf(rows):
 '''.replace('{total}',str(len(rows))).replace('{groups}',''.join(groups))
 def page(row):
     spec=json.loads(get('series/cards/'+row['id']+'.json'))
+    diagram=PANELS.get(row['id'])
+    if diagram:
+        for i,face in enumerate(spec['faces']):
+            face['panels']=[diagram(bool(i),j) for j in range(len(face['controls']))]
     source=' · '.join(f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>' for label,url in row['sources'])
     replacements={'title':esc(row['title']),'code':esc(row['id']),'series':esc(row['series']),'next':esc(row['next']),
       'sources':source,'json':json.dumps(spec,ensure_ascii=False).replace('<','\\u003c'),'js':get('scripts/series-motion.txt')}

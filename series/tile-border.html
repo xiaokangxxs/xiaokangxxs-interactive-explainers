@@ -100,7 +100,7 @@ function skiSpace(f){
 }
 const drawing={tiles,mapZoom,receipt:cashier,payment:cashier,walkSide:skiDay,witnessRole:skiDay,patrolLocation:skiDay,circuit,reflect,pendulum,bus,pace,skiSpace,lever,water,letters,seat:sceneSeat,counter,trail:f=>trail(f,false),merge:f=>trail(f,true)};
 function update(){
- const f=faces[face],[markup,caption]=drawing[f.scene](f);
+ const f=faces[face],[markup,caption]=f.scene==='panels'?[svg(f.panels[state]),f.labels[state]]:drawing[f.scene](f);
  $('art').innerHTML=markup;$('art').setAttribute('aria-label',caption);$('state').textContent=caption;
  for(const [i,b] of [...$('choice').children].entries())b.setAttribute('aria-pressed',String(i===state));
 }

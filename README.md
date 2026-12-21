@@ -8,7 +8,7 @@
 
 [**三系列选卡入口（HTML 源文件）**](series/index.html) · [**下载仓库 ZIP**](https://github.com/xiaokangxxs/xiaokangxxs-interactive-explainers/archive/refs/heads/main.zip)
 
-首批新增杠杆、浮力、拼写确认、询问座位、询问取物地点、雪道关闭标识与并道观察。当前为 **教材 8 张 · 口语 8 张 · 滑雪 8 张**；完整目录以[卡架](series/index.html)为准。
+现在能翻开 **31 张卡：教材 11 张 · 口语 10 张 · 滑雪 10 张**。试试[同一张纸怎么折](series/same-whole.html)、[把原来的预约改期](series/move-booking.html)，或[缆车入口怎么求助](series/ask-lift-staff.html)。其余题目按系列放在[卡架](series/index.html)。
 
 下载解压后，双击 `series/index.html`，或单独打开任意一张卡。每张卡底部都能回到卡架或打开下一张。无需安装、账号或联网。GitHub 文件页展示源码，不是在线播放器。当前不使用 GitHub Pages。
 

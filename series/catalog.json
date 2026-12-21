@@ -294,7 +294,7 @@
           "https://pubs.usgs.gov/gip/usgsmaps/usgsmaps.html"
         ]
       ],
-      "next": "lever-arm.html"
+      "next": "same-whole.html"
     },
     {
       "id": "ask-receipt",
@@ -324,7 +324,7 @@
           "https://dictionary.cambridge.org/dictionary/english/pay-in-cash"
         ]
       ],
-      "next": "spell-it.html"
+      "next": "swap-size.html"
     },
     {
       "id": "walk-side",
@@ -367,6 +367,111 @@
         [
           "Tignes 雪场 · 报告事故位置",
           "https://en.tignes.net/skiing/safety/rescue"
+        ]
+      ],
+      "next": "secure-equipment.html"
+    },
+    {
+      "id": "same-whole",
+      "series": "学生教材",
+      "path": "same-whole.html",
+      "title": "分得更细，涂色就变多了吗？",
+      "goal": "区分等分的份数、所占比例和实际长度",
+      "mechanic": "同纸条重画折线，再换长短不同的纸条",
+      "sources": [
+        [
+          "OpenStax · Visualize Fractions",
+          "https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions"
+        ]
+      ],
+      "next": "middle-value.html"
+    },
+    {
+      "id": "middle-value",
+      "series": "学生教材",
+      "path": "middle-value.html",
+      "title": "最长的一笔改大，哪种“平均”会动？",
+      "goal": "用排序后的位置与总量解释平均数和中位数",
+      "mechanic": "更换一项，查看五根量柱；背面改动的是中间项",
+      "sources": [
+        [
+          "OpenStax · Measures of the Center of the Data",
+          "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
+        ]
+      ],
+      "next": "turning-earth.html"
+    },
+    {
+      "id": "turning-earth",
+      "series": "学生教材",
+      "path": "turning-earth.html",
+      "title": "地面没搬家，天怎么黑了？",
+      "goal": "用固定方向的阳光和转动的地球解释昼夜",
+      "mechanic": "从北极上方观察，转动地球，再追踪相对的两个赤道站点",
+      "sources": [
+        [
+          "NASA · Why do we have day and night?",
+          "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth-grades-k-4/"
+        ]
+      ],
+      "next": "lever-arm.html"
+    },
+    {
+      "id": "swap-size",
+      "series": "英语口语学习",
+      "path": "swap-size.html",
+      "title": "衣服小一号，想换而不是退，怎么说？",
+      "goal": "区别换货与退款，并说清想要的替换物",
+      "mechanic": "对照衣服尺码与货架标签，背面改为同码换颜色",
+      "sources": [
+        [
+          "Cambridge Learner’s Dictionary · exchange",
+          "https://dictionary.cambridge.org/dictionary/learner-english/exchange"
+        ]
+      ],
+      "next": "move-booking.html"
+    },
+    {
+      "id": "move-booking",
+      "series": "英语口语学习",
+      "path": "move-booking.html",
+      "title": "不是再订一次，是把原来的预约改期",
+      "goal": "表达保留一次预约、更改日期或同日时段的意图",
+      "mechanic": "翻看已有预约和新空档，背面按答复识别时间",
+      "sources": [
+        [
+          "Cambridge Dictionary · reschedule",
+          "https://dictionary.cambridge.org/dictionary/english/reschedule"
+        ]
+      ],
+      "next": "spell-it.html"
+    },
+    {
+      "id": "secure-equipment",
+      "series": "滑雪教程",
+      "path": "secure-equipment.html",
+      "title": "板拿下来了，能转身就走吗？",
+      "goal": "识别无人控制的装备可能自行下滑",
+      "mechanic": "追踪雪板下方的空间，背面检查存放前后的差别",
+      "sources": [
+        [
+          "NSAA · Your Responsibility Code (2022)",
+          "https://www.nsaa.org/nsaa/safety/responsibility_code/"
+        ]
+      ],
+      "next": "ask-lift-staff.html"
+    },
+    {
+      "id": "ask-lift-staff",
+      "series": "滑雪教程",
+      "path": "ask-lift-staff.html",
+      "title": "不熟悉这部缆车，应该找谁？",
+      "goal": "识别需要乘缆车帮助时应先联系现场工作人员",
+      "mechanic": "查看上车前的工作人员位置，背面切换到另一座车站",
+      "sources": [
+        [
+          "NSAA · Your Responsibility Code (2022)",
+          "https://www.nsaa.org/nsaa/safety/responsibility_code/"
         ]
       ],
       "next": "trail-closure.html"
